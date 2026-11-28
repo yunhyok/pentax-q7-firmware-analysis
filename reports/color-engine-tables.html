@@ -20,7 +20,7 @@
 </header>
 <div class="layout">
 <!-- chrome:toc -->
-<nav class="toc" aria-label="이 문서의 목차"><h2 data-toc="no">이 문서에서</h2><ol><li><a href="#tables">E04에서 추출한 색 엔진 표</a></li><li><a href="#routines">다섯 루틴과 9×9×9 3차원 표 경로</a></li><li><a href="#presets">Custom Image 기본값과 Reversal Film 화이트밸런스</a></li><li><a href="#validation">실물 사진·에뮬레이터 검증 요약</a></li><li><a href="#refs">근거 파일과 참고 자료</a></li></ol></nav>
+<nav class="toc" aria-label="이 문서의 목차"><h2 data-toc="no">이 문서에서</h2><ol><li><a href="#tables">E04에서 추출한 색 엔진 표</a></li><li><a href="#routines">다섯 루틴과 9×9×9 3차원 표 경로</a></li><li><a href="#presets">Custom Image 기본값과 Reversal Film 화이트밸런스</a></li><li><a href="#validation">실물 사진·에뮬레이터·Lightroom 검증 요약</a></li><li><a href="#refs">근거 파일과 참고 자료</a></li></ol></nav>
 <!-- /chrome:toc -->
 <main class="doc" id="main">
 
@@ -102,8 +102,9 @@
 </section>
 
 <section id="validation">
-<h2>실물 사진·에뮬레이터 검증 요약</h2>
-<p>ColorChecker Classic DNG 한 장을 카메라에서 10종 Custom Image로 다시 현상한 JPEG와 비교한 결과, 사면체 보간과 하이라이트 채도 억제를 함께 적용했을 때 24패치 평균 ΔE76은 <strong>0.97(Muted·Monochrome)</strong>에서 <strong>1.43(Bleach Bypass Green)</strong> 사이로 측정되었습니다.</p>
+<h2>실물 사진·에뮬레이터·Lightroom 검증 요약</h2>
+<p>펌웨어 1.01로 찍은 ColorChecker Classic DNG(Landscape, ISO 100, sRGB)를 카메라에서 10종 Custom Image로 다시 현상한 JPEG와 비교한 결과, 사면체 보간과 하이라이트 채도 억제를 함께 적용했을 때 24패치 평균 ΔE76은 <strong>0.97(Muted·Monochrome)</strong>에서 <strong>1.43(Bleach Bypass Green)</strong> 사이로 측정되었습니다(Landscape 오프라인 DCP 24패치 ΔE76 <strong>1.22</strong> · ΔE00 <strong>0.87</strong>, 16×16 평탄 블록 ΔE00 <strong>0.82</strong>).</p>
+<p>같은 DNG를 실제 Adobe Lightroom Classic 16.0.1(Process Version 15.4, As Shot, 0 EV, 16비트 sRGB TIFF)로 내보내 카메라 JPEG과 비교하면 펌웨어 Landscape DCP는 24패치 평균 ΔE00 <strong>2.857</strong>(렌즈 보정 켜짐 <strong>2.635</strong> · ΔE76 4.76 / 4.40, 16×16 평탄 블록 ΔE00 <strong>3.263</strong>)으로, 같은 조건의 Adobe Standard(24패치 ΔE00 <strong>5.222</strong> · ΔE76 11.00, 평탄 블록 <strong>4.216</strong>)보다 카메라 색에 크게 가깝습니다(<a href="../analysis/q7-color-validation.json">q7-color-validation.json</a>). 회색 패치 밝기(L*)는 Lightroom의 하이라이트 처리로 인해 <code>white</code> 패치에서 −5.5 L* 낮아지지만 중간·암부 회색은 0.3~1.5 L* 안에서 맞습니다.</p>
 <p>루틴별 세부 계산식과 JPEG 패치별 오차 표 원문은 <a href="../docs/color-engine-tables.md">docs/color-engine-tables.md</a>에 있으며 이식 코드와 에뮬레이터 대조 스크립트는 <code>firmware-color-studio</code>의 <code>q7_engine.py</code>·<code>tools/q7/check_port.py</code>에서 유지합니다.</p>
 </section>
 
@@ -111,6 +112,7 @@
 <h2>근거 파일과 참고 자료</h2>
 <ul class="refs">
 <li><a href="../analysis/color-engine-tables.json">analysis/color-engine-tables.json</a> — E04에서 추출한 표 122건의 주소와 수치 데이터</li>
+<li><a href="../analysis/q7-color-validation.json">analysis/q7-color-validation.json</a> — 펌웨어 1.01 ColorChecker DNG의 오프라인·Lightroom Classic 16.0.1 실측 검증 기록</li>
 <li><a href="../docs/color-engine-tables.md">docs/color-engine-tables.md</a> — 루틴 다섯 개의 상세 수식, JPEG 10종 비교, Reversal WB 분석 원문</li>
 <li><a href="../tools/export_color_tables.py">tools/export_color_tables.py</a> — 원본 <code>fwdc603p.bin</code>에서 JSON을 재생성하는 스크립트</li>
 <li><a href="../tools/build_color_engine_report.py">tools/build_color_engine_report.py</a> — 이 문서 생성 스크립트</li>
