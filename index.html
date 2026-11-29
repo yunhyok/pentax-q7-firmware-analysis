@@ -49,8 +49,8 @@
 <h3><a href="guide-color.html">카메라의 색은 어떻게 만들어지는가</a></h3>
 <p class="state">색 엔진 표·실물 JPEG·Lightroom Classic 실측 검증</p>
 <dl>
-<dt>알아낸 것</dt><dd>Custom Image 색 표 123건과 다섯 루틴(9×9×9 3차원 표 포함)을 에뮬레이터로 검증했고 펌웨어 1.01 실물 DNG의 카메라 JPEG 10종과 대조했습니다(24패치 ΔE76 0.97~1.43). 같은 ColorChecker DNG(Landscape)를 실제 Lightroom Classic 16.0.1로 내보낸 결과도 24패치 ΔE00 2.86(렌즈 보정 켜짐 2.64)으로 Adobe Standard(5.22)보다 카메라 JPEG에 가깝습니다. HDR 경로의 레지스터 전달 조건도 추적했습니다.</dd>
-<dt>아직 모르는 것</dt><dd>Cross Processing 채널별 곡선 규칙과 고감도 동적 이득 변화. Lightroom 측정은 Landscape 단일 주광 장면에 한정됩니다.</dd>
+<dt>알아낸 것</dt><dd>Custom Image 색 표 123건과 다섯 루틴(9×9×9 3차원 표 포함)을 에뮬레이터로 검증했고 펌웨어 1.01 실물 DNG의 카메라 JPEG 10종과 대조했습니다(오프라인 24패치 ΔE76 0.97~1.43). 같은 10종 전부를 실제 Adobe Lightroom Classic 16.0.1로 내보낸 결과도 24패치 ΔE00 1.13(Monochrome)~3.77(Reversal Film, Landscape 2.86~3.07·Bleach Bypass 조색 DCP+XMP 1.96)으로 Adobe Standard(3.80~18.20)보다 카메라 JPEG에 크게 가깝습니다. HDR 경로의 레지스터 전달 조건도 추적했습니다.</dd>
+<dt>아직 모르는 것</dt><dd>Cross Processing 채널별 곡선 규칙과 고감도 동적 이득 변화. Lightroom 측정은 한 대·한 장면(주광, ISO 100, sRGB)에 한정됩니다.</dd>
 </dl>
 </li>
 <li class="card goal">
