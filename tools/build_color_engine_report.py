@@ -68,7 +68,72 @@ def _pipeline_svg() -> str:
     ])
 
 
-def render(tables: dict) -> str:
+VALIDATION_MODES = (
+    ('q7-dev-natural', 'Natural', '채도 −1, 색상 −1, 키 −1, 대비 +1'),
+    ('q7-dev-bright', 'Bright', '대비 0'),
+    ('q7-dev-portrait', 'Portrait', '출고값'),
+    ('q7-dev-landscape', 'Landscape', '출고값'),
+    ('q7-dev-vibrant', 'Vibrant', '출고값'),
+    ('q7-dev-radiant', 'Radiant', '출고값'),
+    ('q7-dev-muted', 'Muted', '출고값'),
+    ('q7-dev-bleach-bypass', 'Bleach Bypass (Green)', '조색 Green · DCP+XMP'),
+    ('q7-dev-reversal-as-shot', 'Reversal Film', '출고값 (WB 태양광 전환)'),
+    ('q7-dev-monochrome', 'Monochrome', '출고값'),
+)
+
+
+def _validation_widgets(validation: dict) -> tuple[str, str]:
+    incam = validation['in_camera_developments']
+    jpegs = incam['jpegs']
+    cases = incam['lightroom_cases']
+    rows = []
+    bars = []
+    scale = 26.0  # 0..20 -> 520px (x = 188 .. 708)
+    x0 = 188.0
+    for idx, (cid, label, note) in enumerate(VALIDATION_MODES):
+        case = cases[cid]
+        jrec = jpegs[case['jpeg']]
+        off_de76 = jrec['offline_profile']['d50']['de76_mean']
+        off_de00 = jrec['offline_profile']['d65']['de00_mean']
+        lr_de00 = case['patches_vs_camera_jpeg']['d65']['de00_mean']
+        astd_de00 = case['adobe_standard_vs_camera_jpeg_d65_de00']
+        rows.append(
+            f'<tr><th scope="row">{escape(label)}</th><td>{escape(note)}</td>'
+            f'<td class="n">{off_de76:.2f} / {off_de00:.2f}</td>'
+            f'<td class="n"><strong>{lr_de00:.2f}</strong></td>'
+            f'<td class="n">{astd_de00:.2f}</td></tr>'
+        )
+        y = 44 + idx * 38
+        w_lr = lr_de00 * scale
+        w_as = astd_de00 * scale
+        bars.append(
+            f'<text class="s end" x="178" y="{y + 18}">{escape(label)}</text>'
+            f'<rect class="b ok" x="{x0:.0f}" y="{y}" width="{w_lr:.1f}" height="12" rx="3">'
+            f'<title>{escape(label)} 펌웨어 프로파일: ΔE00 {lr_de00:.2f}</title></rect>'
+            f'<text class="mono" x="{x0 + w_lr + 6:.1f}" y="{y + 10}">{lr_de00:.2f}</text>'
+            f'<rect class="b" x="{x0:.0f}" y="{y + 15}" width="{w_as:.1f}" height="12" rx="3">'
+            f'<title>{escape(label)} Adobe Standard: ΔE00 {astd_de00:.2f}</title></rect>'
+            f'<text class="mono" x="{x0 + w_as + 6:.1f}" y="{y + 25}">{astd_de00:.2f}</text>'
+        )
+
+    h = 44 + len(VALIDATION_MODES) * 38 + 34
+    grid = []
+    for tick in (0, 2, 5, 10, 15, 20):
+        gx = x0 + tick * scale
+        grid.append(f'<path class="g" d="M{gx:.0f} 32V{h - 32}"/><text class="n mid" x="{gx:.0f}" y="24">{tick}</text>')
+    svg = ''.join([
+        f'<svg class="dg" viewBox="0 0 800 {h}" role="img" aria-labelledby="dg-q7val-title dg-q7val-desc">',
+        '<title id="dg-q7val-title">Q7 Custom Image 10종의 Lightroom Classic 16.0.1 색차 비교</title>',
+        '<desc id="dg-q7val-desc">Q7 펌웨어 1.01로 찍은 ColorChecker DNG를 카메라에서 10종 Custom Image로 현상한 JPEG과 실제 Lightroom Classic 16.0.1 출력을 비교한 24패치 평균 ΔE00 가로 막대 그래프입니다. 펌웨어 프로파일은 1.13에서 3.77 사이로 모든 모드에서 Adobe Standard(3.80~18.20)보다 카메라 JPEG에 훨씬 가깝습니다.</desc>',
+        *grid,
+        *bars,
+        f'<text class="n mid" x="{x0 + 260:.0f}" y="{h - 10}">카메라 현상 JPEG 대비 24패치 평균 ΔE00 (막대가 짧을수록 카메라 색에 가까움)</text>',
+        '</svg>',
+    ])
+    return svg, ''.join(rows)
+
+
+def render(tables: dict, validation: dict) -> str:
     counts = {k: len(v) for k, v in tables.items() if k not in ('firmware', 'scope')}
     total = sum(counts.values())
     group_rows = []
@@ -95,6 +160,7 @@ def render(tables: dict) -> str:
             f'<td class="n">{signed[4]:+d}</td><td class="n">{toning}</td></tr>'
         )
 
+    validation_svg, validation_rows = _validation_widgets(validation)
     values = {
         '{{TOTAL_TABLES}}': str(total),
         '{{GROUP_ROWS}}': ''.join(group_rows),
@@ -103,6 +169,8 @@ def render(tables: dict) -> str:
         '{{COMP_ADDR}}': comp['address'],
         '{{PIPELINE_SVG}}': _pipeline_svg(),
         '{{UNIT_ROWS}}': ''.join(unit_rows),
+        '{{VALIDATION_SVG}}': validation_svg,
+        '{{VALIDATION_ROWS}}': validation_rows,
     }
     text = (ROOT / 'analysis/color-engine-template.html').read_text(encoding='utf-8')
     for k, v in values.items():
@@ -116,7 +184,8 @@ def render(tables: dict) -> str:
 
 def main() -> int:
     tables = json.loads((ROOT / 'analysis/color-engine-tables.json').read_text(encoding='utf-8'))
-    html = render(tables)
+    validation = json.loads((ROOT / 'analysis/q7-color-validation.json').read_text(encoding='utf-8'))
+    html = render(tables, validation)
     (ROOT / 'reports').mkdir(exist_ok=True)
     (ROOT / 'reports/color-engine-tables.html').write_text(html, encoding='utf-8', newline='\n')
     print('Built reports/color-engine-tables.html')

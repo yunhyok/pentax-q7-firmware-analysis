@@ -103,9 +103,24 @@
 
 <section id="validation">
 <h2>실물 사진·에뮬레이터·Lightroom 검증 요약</h2>
-<p>펌웨어 1.01로 찍은 ColorChecker Classic DNG(Landscape, ISO 100, sRGB)를 카메라에서 10종 Custom Image로 다시 현상한 JPEG와 비교한 결과, 사면체 보간과 하이라이트 채도 억제를 함께 적용했을 때 24패치 평균 ΔE76은 <strong>0.97(Muted·Monochrome)</strong>에서 <strong>1.43(Bleach Bypass Green)</strong> 사이로 측정되었습니다(Landscape 오프라인 DCP 24패치 ΔE76 <strong>1.22</strong> · ΔE00 <strong>0.87</strong>, 16×16 평탄 블록 ΔE00 <strong>0.82</strong>).</p>
-<p>같은 DNG를 카메라에서 직접 현상한 10종 Custom Image JPEG 전부를 기준으로 실제 Adobe Lightroom Classic 16.0.1(Process Version 15.4, 렌즈 보정 끔, 0 EV, 16비트 sRGB TIFF) 실측까지 확장했습니다(<a href="../analysis/q7-color-validation.json">q7-color-validation.json</a>). 10종 펌웨어 프로파일의 24패치 평균 ΔE00은 <strong>1.13(Monochrome)</strong>·<strong>1.68(Muted)</strong>·<strong>1.96(Bleach Bypass Green, DCP+XMP)</strong>·<strong>2.63~3.26(Natural·Portrait·Bright·Radiant·Landscape·Vibrant)</strong>·<strong>3.77(Reversal Film)</strong>으로, Adobe Standard(<strong>3.80~18.20</strong>) 대비 전 모드에서 카메라 색을 훨씬 정확히 따릅니다. 회색 패치 밝기(L*)는 Lightroom의 하이라이트 처리로 인해 <code>white</code> 패치에서 낮아지지만 중간·암부 회색은 잘 맞습니다.</p>
-<p>루틴별 세부 계산식과 JPEG 패치별 오차 표 원문은 <a href="../docs/color-engine-tables.md">docs/color-engine-tables.md</a>에 있으며 이식 코드와 에뮬레이터 대조 스크립트는 <code>firmware-color-studio</code>의 <code>q7_engine.py</code>·<code>tools/q7/check_port.py</code>에서 유지합니다.</p>
+<p class="takeaway">펌웨어 1.01 ColorChecker DNG 한 장을 카메라 안에서 10가지 Custom Image로 현상한 JPEG과 비교한 결과, 오프라인 계산은 평균 ΔE76 <strong>0.97~1.43</strong>, 실제 Lightroom Classic 16.0.1 출력은 평균 ΔE00 <strong>1.13~3.77</strong>로 10개 모드 모두 Adobe Standard(<strong>3.80~18.20</strong>)보다 카메라 색에 훨씬 가까웠습니다.</p>
+<p>ΔE00은 두 색의 차이를 숫자 하나로 나타낸 값입니다. 0에 가까울수록 카메라 JPEG과 색이 같으며, 1 안팎이면 눈으로 구별하기 어렵고 2~3이면 나란히 두고 보았을 때 밝기나 채도 차이가 살짝 느껴지는 수준입니다. 아래 그림과 표는 모두 같은 Q7 펌웨어 1.01 사진(ISO 100, sRGB, 주광)을 기준으로 렌즈 보정 끔·노출 0 EV·16비트 sRGB TIFF로 내보낸 결과입니다(<a href="../analysis/q7-color-validation.json">q7-color-validation.json</a>).</p>
+<figure class="diagram">
+<figcaption>Q7 Custom Image 10종의 실제 Lightroom Classic 16.0.1 출력 색차 비교 (카메라 현상 JPEG 기준)</figcaption>
+<div class="dg-scroll">
+{{VALIDATION_SVG}}
+</div>
+<ul class="dg-legend"><li><i class="ok"></i>펌웨어 기반 프로파일 (DCP · Bleach Bypass는 DCP+XMP)</li><li><i></i>Adobe Standard (Lightroom 기본)</li></ul>
+</figure>
+<div class="table-wrap"><table class="compact">
+<caption>Q7 펌웨어 1.01 바디 현상 JPEG 10종 대비 오프라인 · Lightroom Classic 16.0.1 색차 (24패치 평균)</caption>
+<thead><tr><th scope="col">Custom Image</th><th scope="col">적용 설정</th><th scope="col" class="n">오프라인 ΔE76 / ΔE00</th><th scope="col" class="n">Lightroom 펌웨어 ΔE00</th><th scope="col" class="n">Lightroom Adobe Standard ΔE00</th></tr></thead>
+<tbody>
+{{VALIDATION_ROWS}}
+</tbody>
+</table></div>
+<p>오프라인 계산(ΔE00 0.72~1.15)에 비해 실제 Lightroom 출력의 숫자가 조금 커지는 주된 이유는 Lightroom Classic 16.0.1(Process Version 15.4)이 모든 프로파일에서 가장 밝은 흰색·밝은 회색 패치를 카메라 JPEG보다 약간 어둡게 눌러 그리기 때문입니다. 중간 회색과 어두운 회색, 그리고 유채색 방향은 10개 모드 모두 카메라 현상 결과를 충실히 따릅니다. DNG 내장 Landscape JPEG 기준으로는 렌즈 보정을 켤 때 2.86에서 <strong>2.64</strong>로 더 가까워집니다.</p>
+<p>루틴별 세부 계산식과 JPEG 패치별 오차 표 원문은 <a href="../docs/color-engine-tables.md">docs/color-engine-tables.md</a>에 있으며, 이식 코드와 에뮬레이터 대조 스크립트는 <code>firmware-color-studio</code>의 <code>q7_engine.py</code>·<code>tools/q7/check_port.py</code>에서 유지합니다.</p>
 </section>
 
 <section id="refs">

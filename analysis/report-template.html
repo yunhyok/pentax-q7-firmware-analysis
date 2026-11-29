@@ -49,7 +49,7 @@
 <h3><a href="guide-color.html">카메라의 색은 어떻게 만들어지는가</a></h3>
 <p class="state">색 엔진 표·실물 JPEG·Lightroom Classic 실측 검증</p>
 <dl>
-<dt>알아낸 것</dt><dd>Custom Image 색 표 123건과 다섯 루틴(9×9×9 3차원 표 포함)을 에뮬레이터로 검증했고 펌웨어 1.01 실물 DNG의 카메라 JPEG 10종과 대조했습니다(오프라인 24패치 ΔE76 0.97~1.43). 같은 10종 전부를 실제 Adobe Lightroom Classic 16.0.1로 내보낸 결과도 24패치 ΔE00 1.13(Monochrome)~3.77(Reversal Film, Landscape 2.86~3.07·Bleach Bypass 조색 DCP+XMP 1.96)으로 Adobe Standard(3.80~18.20)보다 카메라 JPEG에 크게 가깝습니다. HDR 경로의 레지스터 전달 조건도 추적했습니다.</dd>
+<dt>알아낸 것</dt><dd>펌웨어 1.01에서 Custom Image 색 표 123건과 다섯 계산 루틴(9×9×9 3차원 색 재현 표 포함)을 추출해 에뮬레이터로 전수 검증했습니다. 실물 ColorChecker DNG를 카메라에서 직접 현상한 10종 JPEG과 비교하면 오프라인 계산은 24패치 평균 색차 ΔE76 <strong>0.97~1.43</strong>으로 맞고, 실제 Adobe Lightroom Classic 16.0.1 출력도 ΔE00 <strong>1.13~3.77</strong>(조색 Bleach Bypass DCP+XMP 1.96)으로 Adobe Standard(<strong>3.80~18.20</strong>)보다 전 모드에서 카메라 색에 훨씬 가깝습니다(ΔE는 작을수록 카메라 JPEG에 가까우며 1 안팎이면 눈으로 구별하기 어려운 수준). HDR 경로의 레지스터 전달 조건도 함께 추적했습니다.</dd>
 <dt>아직 모르는 것</dt><dd>Cross Processing 채널별 곡선 규칙과 고감도 동적 이득 변화. Lightroom 측정은 한 대·한 장면(주광, ISO 100, sRGB)에 한정됩니다.</dd>
 </dl>
 </li>
@@ -162,7 +162,7 @@
 </div>
 <ul class="dg-legend"><li><i class="ok"></i>확인</li><li><i class="model"></i>모델</li><li><i class="open"></i>미확인</li></ul>
 </figure>
-<p class="wrap-note small muted">이 기종의 RAW로 한 Lightroom 색 프로파일 실험은 성격이 다릅니다. 실제 RAW 파일을 실제 Adobe Lightroom Classic에 넣어 얻은 측정값입니다. <a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/lightroom-bridge.html">K-3 Mark III 저장소의 Lightroom 색 프로파일 문서</a>에 세 기종을 함께 정리했습니다.</p>
+<p class="wrap-note small muted">이 기종의 RAW로 한 Lightroom 색 프로파일 실험은 성격이 다릅니다. 실제 RAW 파일을 실제 Adobe Lightroom Classic에 넣어 얻은 측정값입니다. <a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/guide-lightroom.html">K-3 Mark III 저장소의 Lightroom 색 프로파일 문서</a>에 세 기종을 함께 정리했습니다.</p>
 </section>
 
 <section class="band wrap" id="map">

@@ -31,20 +31,21 @@
 <li>HDR 톤 매핑은 영상 처리 회로(IPU)를 <strong>네 번의 패스</strong>로 돌립니다. 색 필터 FC1은 그중 둘째와 마지막 패스에서 켜집니다. 마지막 패스의 FC1에는 JPEG의 RGB→YCbCr 변환 계수와 같은 값(1/2048 단위)이 설정됩니다.</li>
 <li>확인한 것은 <strong>CPU가 레지스터에 쓰는 값과 주소</strong>까지입니다. 원본 기계어를 PC 에뮬레이터에서 실행해 대조했습니다. 넣어 준 입력은 합성 값입니다.</li>
 <li>회로가 실제로 픽셀을 어떻게 계산하는지, 저장된 JPEG의 픽셀이 무엇인지는 <strong>확인하지 않았습니다</strong>. 실물 카메라에서 실행한 실험은 없습니다.</li>
-<li>별도 갈래로 Lightroom이 쓰는 Q7용 <strong>DCP 파일 두 개</strong>의 구조와 표 보간 수식을 확인했습니다. RAW 현상과 Lightroom 출력은 만들지 않았습니다. 펌웨어 색 경로와도 연결하지 않았습니다.</li>
+<li><strong>Custom Image 10종 색 엔진과 Lightroom 실측까지 연결했습니다.</strong> 펌웨어 1.01 본 프로그램(E04)에서 색 표 123건과 다섯 계산 루틴(9×9×9 3차원 표 포함)을 추출해 프로파일(DCP·XMP)을 만들었습니다. 실물 ColorChecker DNG를 카메라에서 직접 현상한 10종 JPEG과 비교한 결과, 오프라인 계산은 평균 ΔE76 <strong>0.97~1.43</strong>, 실제 Adobe Lightroom Classic 16.0.1 출력은 평균 ΔE00 <strong>1.13~3.77</strong>로 Adobe Standard(<strong>3.80~18.20</strong>)보다 전 모드에서 카메라 색에 훨씬 가까웠습니다(<a href="reports/color-engine-tables.html#validation">색 엔진 보고서</a>).</li>
+<li>별도 갈래로 기존 외부 Q7용 <strong>DCP 파일 두 개</strong>(⑥·⑦)의 태그 구조와 표 보간 수식도 함께 정리해 두었습니다.</li>
 </ul>
 </section>
 
 <section id="overview">
 <h2>한눈에 보기: 펌웨어 경로와 프로파일 파일</h2>
-<p>가운데 줄은 HDR 촬영에서 영상 데이터가 지나가는 단계입니다. 위 줄은 CPU가 그 단계에 넘기는 설정이며 점선 아래는 이 연구가 들여다보지 못한 회로 내부입니다. 맨 아래 묶음은 펌웨어와 별개인 Lightroom 쪽 프로파일 파일 분석입니다. 동그라미 숫자는 그 부분을 다루는 문서 번호이며 상자 제목을 누르면 해당 문서로 갑니다.</p>
+<p>가운데 줄은 HDR 촬영에서 영상 데이터가 지나가는 단계입니다. 위 줄은 CPU가 그 단계에 넘기는 설정이며 점선 아래는 이 연구가 들여다보지 못한 회로 내부입니다. 맨 아래 묶음은 Lightroom용 프로파일(DCP) 분석으로, 기존 외부 파일 구조(⑥·⑦)와 펌웨어 E04 색 표에서 직접 만든 10종 프로파일의 Lightroom Classic 16.0.1 실측(⑧)을 함께 보여 줍니다. 동그라미 숫자는 그 부분을 다루는 문서 번호이며 상자 제목을 누르면 해당 문서로 갑니다.</p>
 
 <figure class="diagram">
-<figcaption>HDR 촬영의 단계, Lightroom 쪽 갈래, 각 단계를 다루는 문서</figcaption>
+<figcaption>HDR 촬영의 단계, Lightroom 쪽 프로파일·실측 갈래, 각 단계를 다루는 문서</figcaption>
 <div class="dg-scroll">
 <svg class="dg" viewBox="0 0 800 552" role="img" aria-labelledby="dg-map-title dg-map-desc">
-<title id="dg-map-title">Q7 HDR 촬영에서 JPEG 저장까지의 단계, Lightroom 쪽 프로파일 분석과 문서 지도</title>
-<desc id="dg-map-desc">위 줄은 CPU가 계산해 넘기는 설정 네 가지입니다. 색 행렬 계산은 문서 0, 설정에서 필터와 레지스터로 가는 경로는 문서 1, 패스 구성과 계수 계산은 문서 2·3·4, task 생성과 큐 제출·완료는 문서 5가 다룹니다. 이 설정들은 영상 처리 회로의 레지스터로 전달됩니다. 가운데 줄은 HDR 촬영의 데이터 경로입니다. 노출이 다른 사진 촬영, HDR 합성(문서 2), 톤 매핑 네 패스(문서 3·4·5), 렌즈 왜곡 보정(문서 2), JPEG 압축(문서 2), EXIF와 파일 저장(문서 1) 순서입니다. 첫 단계의 입력 장 수는 펌웨어에서 확인하지 않았습니다. 점선 아래는 회로가 실제로 픽셀을 계산하고 메모리로 옮기는 과정과 최종 JPEG 픽셀로, 확인하지 않았습니다. 맨 아래의 별도 묶음은 Lightroom 쪽 프로파일 파일 분석입니다. 문서 6은 DCP 파일 두 개의 태그와 표 구조를, 문서 7은 표 보간 수식을 다룹니다. 그 다음 단계인 Lightroom 현상 출력과 카메라 색 비교는 확인하지 않았습니다. 이 묶음은 위의 펌웨어 경로와 연결하지 않았습니다.</desc>
+<title id="dg-map-title">Q7 HDR 촬영에서 JPEG 저장까지의 단계, Lightroom 프로파일 분석·실측과 문서 지도</title>
+<desc id="dg-map-desc">위 줄은 CPU가 계산해 넘기는 설정 네 가지입니다. 색 행렬 계산은 문서 0, 설정에서 필터와 레지스터로 가는 경로는 문서 1, 패스 구성과 계수 계산은 문서 2·3·4, task 생성과 큐 제출·완료는 문서 5가 다룹니다. 이 설정들은 영상 처리 회로의 레지스터로 전달됩니다. 가운데 줄은 HDR 촬영의 데이터 경로입니다. 노출이 다른 사진 촬영, HDR 합성(문서 2), 톤 매핑 네 패스(문서 3·4·5), 렌즈 왜곡 보정(문서 2), JPEG 압축(문서 2), EXIF와 파일 저장(문서 1) 순서입니다. 첫 단계의 입력 장 수는 펌웨어에서 확인하지 않았습니다. 점선 아래는 회로가 실제로 픽셀을 계산하고 메모리로 옮기는 과정과 최종 JPEG 픽셀로, 확인하지 않았습니다. 맨 아래 묶음은 Lightroom용 DCP 프로파일 분석과 실측입니다. 문서 6은 기존 DCP 파일 두 개의 태그와 표 구조를, 문서 7은 표 보간 수식을 다룹니다. 오른쪽 문서 8은 펌웨어 E04의 9×9×9 색 표와 감마·YC 수식으로 만든 10종 프로파일을 실물 DNG의 카메라 JPEG 및 실제 Lightroom Classic 16.0.1 출력과 비교한 결과입니다.</desc>
 <defs>
 <marker id="dg-map-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
 <marker id="dg-map-ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="ah open" d="M0 0L10 5L0 10z"/></marker>
@@ -102,19 +103,19 @@
 <text class="t" x="20" y="322">회로 내부: 픽셀 계산, 메모리 전송(DMA), 실제 출력</text>
 <text class="s" x="20" y="346">행렬·감마·클리핑의 순서와 비트 폭, 저장된 JPEG의 픽셀 값, 실물 카메라에서의 동작</text>
 <rect class="gf" x="0" y="392" width="800" height="152" rx="12"/>
-<text class="h" x="14" y="414">Lightroom 쪽 프로파일 파일 분석 (PC 자료, 위 펌웨어 경로와 연결하지 않음)</text>
+<text class="h" x="14" y="414">Lightroom용 DCP 프로파일 (PC 자료 · 펌웨어 색 표 연결 및 실측)</text>
 <rect class="b ok" x="8" y="428" width="240" height="64" rx="8"/>
 <a href="reports/q7-dcp-structure.html"><text class="t" x="20" y="454">⑥ DCP 파일의 태그와 표</text></a>
 <text class="s" x="20" y="475">Adobe Standard · matrix-test</text>
 <rect class="b ok" x="280" y="428" width="240" height="64" rx="8"/>
 <a href="reports/q7-dcp-interpolation.html"><text class="t" x="292" y="454">⑦ 표의 좌표와 보간</text></a>
 <text class="s" x="292" y="475">SDK 소스 · 합성 HSV 15건</text>
-<rect class="b open" x="552" y="428" width="240" height="64" rx="8"/>
-<text class="t" x="564" y="454">RAW 현상 · Lightroom 출력</text>
-<text class="s" x="564" y="475">카메라 색 비교 없음</text>
+<rect class="b ok" x="552" y="428" width="240" height="64" rx="8"/>
+<a href="reports/color-engine-tables.html#validation"><text class="t" x="564" y="454">⑧ 펌웨어 프로파일 · LR 실측</text></a>
+<text class="s" x="564" y="475">10모드 ΔE00 1.13~3.77</text>
 <path class="e" d="M248 460H278" marker-end="url(#dg-map-ah)"/>
-<path class="e open" d="M520 460H550" marker-end="url(#dg-map-ao)"/>
-<text class="n" x="14" y="522">DCP는 Lightroom이 RAW를 해석할 때 쓰는 PC 쪽 파일이며 카메라 펌웨어 안에 들어 있지 않습니다.</text>
+<path class="e" d="M520 460H550" marker-end="url(#dg-map-ah)"/>
+<text class="n" x="14" y="522">⑥⑦은 기존 외부 DCP의 구조를 살핀 기록이고, ⑧은 펌웨어 E04 색 표로 만든 10종 프로파일의 Lightroom 실측 결과입니다.</text>
 </svg>
 </div>
 <ul class="dg-legend"><li><i class="ok"></i>원본 코드를 실행해 확인한 부분이 있는 단계</li><li><i class="static"></i>코드를 읽어 확인한 단계</li><li><i class="key"></i>HDR이 더하는 처리의 중심</li><li><i class="open"></i>확인하지 않은 것</li></ul>
@@ -126,8 +127,9 @@
 <li><strong>③</strong> <a href="final-color-report.html">HDR 제출 분기와 FC 계수</a>: 출력 버퍼 선택과 FC1에 남는 계수</li>
 <li><strong>④</strong> <a href="hdr-control-report.html">HDR FC1 활성화와 제출 패스</a>: 네 패스의 구성과 패스별 FC1 켜짐</li>
 <li><strong>⑤</strong> <a href="hdr-task-report.html">FC1 비트와 HDR task 완료</a>: FC1 제어 비트의 출처, task 제출과 완료 신호</li>
-<li><strong>⑥</strong> <a href="reports/q7-dcp-structure.html">Q7용 DCP 두 개에 저장된 태그와 표</a>: Lightroom 쪽 프로파일 파일의 구성</li>
+<li><strong>⑥</strong> <a href="reports/q7-dcp-structure.html">Q7용 DCP 두 개에 저장된 태그와 표</a>: 기존 외부 프로파일 파일 두 개의 구성</li>
 <li><strong>⑦</strong> <a href="reports/q7-dcp-interpolation.html">DCP 표의 좌표와 보간</a>: 표 값이 색 보정량이 되는 수식</li>
+<li><strong>⑧</strong> <a href="reports/color-engine-tables.html">Custom Image 색 엔진 표와 계산</a>: 펌웨어 E04 9×9×9 색 표 추출과 10종 프로파일의 카메라 JPEG · Lightroom 16.0.1 실측</li>
 </ul>
 
 <h3>지금까지의 이해를 한 번에</h3>
@@ -140,8 +142,8 @@
 <li><strong>JPEG 압축</strong> <code>ApsJpegDirectCompress</code>가 B를 주소 규칙에 따라 바꾼 T(B)를 압축 입력으로 넘깁니다. EXIF 단계는 다시 압축하지 않고 이미 만든 압축 크기를 씁니다(②).</li>
 <li><strong>파일 저장</strong> 압축 결과와 마커 조각이 목록으로 묶여 큐 두 개를 거쳐 FileX의 파일 쓰기 함수로 갑니다(①).</li>
 </ol>
-<div class="callout"><strong class="label">Lightroom 쪽 갈래(⑥⑦)</strong>
-<p>⑥⑦은 PC의 Lightroom이 Q7 RAW를 해석할 때 쓰는 프로파일 파일을 다룹니다. 파일 구조와 표 보간 수식까지만 확인했고 RAW를 현상하지 않았습니다. 어느 프로파일도 카메라 JPEG의 색을 재현한다고 판단할 근거는 없습니다. 펌웨어의 FC1·HDR 경로와 대응시킨 결과도 없습니다.</p></div>
+<div class="callout"><strong class="label">Lightroom 프로파일 갈래(⑥⑦과 ⑧의 구분)</strong>
+<p>⑥⑦은 기존 외부 DCP 파일 두 개(Adobe Standard, matrix-test)의 저장 구조와 표 보간 수식을 살핀 초기 분석으로, 여기서는 RAW를 직접 현상하지 않았습니다. 반대로 ⑧(<a href="reports/color-engine-tables.html#validation">Custom Image 색 엔진 표와 계산</a>)은 펌웨어 1.01(E04)에서 꺼낸 9×9×9 색 표·감마·YC 수식으로 Q7 전용 프로파일(DCP·XMP)을 직접 만들고, 실물 ColorChecker DNG의 카메라 현상 JPEG 10종과 오프라인·실제 Lightroom Classic 16.0.1 출력까지 대조한 결과입니다. 단, 위 ⑤까지의 HDR 전용 네 패스 경로와는 별개입니다.</p></div>
 <div class="callout plain"><strong class="label">HDR이 일반 촬영에 더하는 것 (펌웨어에서 보이는 범위)</strong>
 <p>합성용 작업 버퍼와 하위 이미지, 톤 매핑용 처리 경로 하나, HDR 보조 설정(ID <code>0x1f</code>)이 만드는 네 패스 구성, FC1용 로컬 계수입니다. 일반(HDR이 아닌) 촬영의 경로는 이 주제에서 따로 추적하지 않았으므로 둘을 비교한 결론은 없습니다.</p></div>
 <div class="callout"><strong class="label">FC1 계수의 정체 (해석)</strong>
@@ -219,7 +221,7 @@
 <tr><th scope="row">DCP의 ToneCurve와 기본 곡선</th><td><span class="badge ok">확인</span> <span class="badge open">미확인</span></td><td>두 파일 모두 저장 곡선 없음. 렌더러가 대신 쓰는 기본 곡선은 미확인</td><td><a href="reports/q7-dcp-structure.html#tone">⑥</a></td></tr>
 <tr><th scope="row">DCP 표의 보간 규칙</th><td><span class="badge static">정적 분석</span> <span class="badge ok">확인</span></td><td>SDK 1.7.1 소스로 이웃 4개·8개, 저장 순서, 색상 감싸기를 확인. 합성 HSV 15건에서 두 구현의 차이 최대 약 1.95×10⁻¹⁴</td><td><a href="reports/q7-dcp-interpolation.html#findings">⑦</a></td></tr>
 <tr><th scope="row">DCP로 RAW를 현상한 결과</th><td><span class="badge ok">확인</span> <span class="badge open">일부 미확인</span></td><td>기존 행렬 시험 프로파일(⑥)과 별도로 펌웨어 1.01 값으로 만든 10종 Custom Image 프로파일 전부를 실제 Lightroom Classic 16.0.1에서 실측했습니다(24패치 ΔE00 1.13~3.77, 조색 Bleach Bypass DCP+XMP 1.96, Adobe Standard 3.80~18.20). 복수 조명·고감도는 미확인</td><td><a href="reports/color-engine-tables.html#validation">색 엔진</a> · <a href="reports/q7-dcp-structure.html#limits">⑥</a></td></tr>
-<tr><th scope="row">펌웨어 색 경로와 DCP의 관계</th><td><span class="badge open">미확인</span></td><td>두 갈래를 대응시킨 결과 없음</td><td class="nowrap">⑥⑦</td></tr>
+<tr><th scope="row">펌웨어 색 경로와 DCP의 관계</th><td><span class="badge ok">확인</span> <span class="badge model">모델</span></td><td>일반 촬영의 펌웨어 E04 9×9×9 색 표·감마·YC·채도 억제를 DCP(+XMP)로 옮겨 실물 DNG 10종과 오프라인·Lightroom 16.0.1에서 대조 완료(HDR 전용 경로와는 별개)</td><td class="nowrap"><a href="reports/color-engine-tables.html#validation">⑧</a></td></tr>
 </tbody></table></div>
 </section>
 
@@ -248,7 +250,7 @@
 <li><a href="analysis/q7-dcp-structure.json">analysis/q7-dcp-structure.json</a>, <a href="analysis/q7-dcp-interpolation.json">analysis/q7-dcp-interpolation.json</a> — ⑥⑦의 근거</li>
 <li><a href="analysis/color-engine-tables.json">analysis/color-engine-tables.json</a> · <a href="analysis/q7-color-validation.json">analysis/q7-color-validation.json</a> · <a href="docs/color-engine-tables.md">docs/color-engine-tables.md</a> — Custom Image 색 엔진 표 123건과 다섯 루틴 수식·사진·Lightroom Classic 실측 대조</li>
 <li><a href="https://helpx.adobe.com/content/dam/help/en/camera-raw/digital-negative/jcr_content/root/content/flex/items/position/position-par/download_section_733958301/download-1/DNG_Spec_1_7_1_0.pdf">Adobe DNG Specification 1.7.1.0</a> — DCP 태그(ColorMatrix, ForwardMatrix, HueSatMap, LookTable, ToneCurve)의 정의</li>
-<li><a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/lightroom-bridge.html">K-3 Mark III: Lightroom 색 프로파일 안내</a> — 같은 SDK·DCP 주제를 실제 Lightroom 출력으로 측정한 기록</li>
+<li><a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/guide-lightroom.html">K-3 Mark III: Lightroom 색 프로파일 안내</a> — 세 기종의 펌웨어 DCP와 실제 Lightroom Classic 16.0.1 출력 비교</li>
 <li><a href="https://www.ricoh-imaging.co.jp/english/news/2013/20130613_3.html">리코 이미징, PENTAX Q7 발표 자료(2013)</a> — 1/1.7인치 이면조사 CMOS, Q ENGINE, HDR(세 장 합성; Auto·HDR 1·HDR 2), Distortion Correction, sRGB·AdobeRGB, 12비트 DNG</li>
 <li><a href="https://www.w3.org/Graphics/JPEG/jfif3.pdf">JPEG File Interchange Format 1.02</a> — RGB→YCbCr 변환식</li>
 <li><a href="https://ftp.riken.jp/NetBSD/NetBSD-current/src/sys/arch/mips/include/cpuregs.h">NetBSD <code>mips/include/cpuregs.h</code></a> — MIPS kseg0·kseg1 주소 구간</li>
