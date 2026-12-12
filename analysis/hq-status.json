@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-12T20:12:00+09:00",
+  "updated_at": "2026-12-12T20:54:00+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -197,7 +197,11 @@
         "colorspace-attributes-report.html",
         "analysis/context-binding.json",
         "tools/check_context_binding.py",
-        "tools/verify_context_binding.py"
+        "tools/verify_context_binding.py",
+        "docs/colorspace-sampling.md",
+        "analysis/colorspace-sampling.json",
+        "tools/check_colorspace_sampling.py",
+        "tests/test_colorspace_sampling.py"
       ],
       "gaps": [
         "Actual initial context allocation and font setup; initial layer ranges are0-7,32-39,64-71 whereas17/18were supplied lookup-test IDs",
@@ -299,7 +303,8 @@
     "With backup flag0, native synchronous MAIN wrapper returns1 and clears updating for both modeled Burn0 and7; asynchronous Thread_Create0 returns0 but keeps updating1. These are software return contracts, not update-success proof.",
     "Captured sRGB requests set48x48 size, zero character-extra fields and palette slot1 index2. Native configured context switches+88c BlitFont to+894 StretchBlitFont;69k-event scaled draw exactly matches full-frame half-step Q16 oracle. Actual ID alias remains unverified.",
     "MAIN Burn original FileX opening reaches op2 before HostAck/BurnNand (281VEXevents). Separate modeled open/geometry reaches op6 at134 then modeled spare/header replies lead to first card FileX entry at156. Intended payload offset is setup provenance, not a measured FILE cursor.",
-    "Native SetOsd→I43_SetParam(0x1bc)→AppOsdSetDrawBuffer writes active800eb4d8 from the registry. Distinct syntheticcontexts17/18roll correctly; missing nextslot leaves oldactive and both selector paths useit. Static initial allocation intervals0-7/32-39/64-71 do not establish actual allocation of17/18."
+    "Native SetOsd→I43_SetParam(0x1bc)→AppOsdSetDrawBuffer writes active800eb4d8 from the registry. Distinct syntheticcontexts17/18roll correctly; missing nextslot leaves oldactive and both selector paths useit. Static initial allocation intervals0-7/32-39/64-71 do not establish actual allocation of17/18.",
+    "2026-12-12 공개 기록 대조. 색공간 메뉴 48×48 축소의 Q16 계산은 sRGB 85열 중 7열에서 정확한 중심 좌표를 내림한 값보다 한 열 왼쪽을 고릅니다. 첫 글자 18열이 공개 기록과 일치했습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 G의 출력 열 12에서 선택한 원본 열과 실제 팔레트 번호 차이 확인입니다."
   ],
   "validation": [
     {

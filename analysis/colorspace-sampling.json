@@ -1,0 +1,115 @@
+{
+  "scope": "Q7 1.01 public records and arithmetic model only",
+  "source_commit": "4f1b971e42e17d08f6649d7f09c4708086c32871",
+  "difference_fields": [
+    "local_output_column",
+    "q16_source",
+    "exact_center_floor_source"
+  ],
+  "srgb": {
+    "first_glyph_columns_checked": 18,
+    "output_columns": 85,
+    "different_x": [
+      97,
+      100,
+      103,
+      106,
+      109,
+      112,
+      147
+    ],
+    "glyphs": [
+      {
+        "x": 96,
+        "width": 24,
+        "dest_width": 18,
+        "differences": [
+          [
+            1,
+            1,
+            2
+          ],
+          [
+            4,
+            5,
+            6
+          ],
+          [
+            7,
+            9,
+            10
+          ],
+          [
+            10,
+            13,
+            14
+          ],
+          [
+            13,
+            17,
+            18
+          ],
+          [
+            16,
+            21,
+            22
+          ]
+        ]
+      },
+      {
+        "x": 114,
+        "width": 29,
+        "dest_width": 21,
+        "differences": []
+      },
+      {
+        "x": 135,
+        "width": 34,
+        "dest_width": 25,
+        "differences": [
+          [
+            12,
+            16,
+            17
+          ]
+        ]
+      },
+      {
+        "x": 160,
+        "width": 29,
+        "dest_width": 21,
+        "differences": []
+      }
+    ]
+  },
+  "model_widths_2_to_64": {
+    "output_columns": 1536,
+    "integer_centers": 144,
+    "different_columns": 143,
+    "different_widths": [
+      4,
+      8,
+      10,
+      12,
+      16,
+      18,
+      20,
+      24,
+      26,
+      28,
+      32,
+      34,
+      36,
+      40,
+      42,
+      44,
+      48,
+      50,
+      52,
+      56,
+      58,
+      60,
+      64
+    ]
+  }
+}
