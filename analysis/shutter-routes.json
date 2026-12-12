@@ -1,0 +1,201 @@
+{
+  "scope": "Q7 1.01 공개 자료의 정적 전송 관계. 큐 전달, 분기 실행, 셔터 동작은 미확인.",
+  "function_count": 16,
+  "copies_worker_vd_vd_af": [
+    3,
+    2,
+    2
+  ],
+  "transfer_counts": {
+    "call": 52,
+    "jump": 5,
+    "indirect-jump": 1
+  },
+  "recorded_slot_ids": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    15,
+    16,
+    17
+  ],
+  "missing_slot_ids": [
+    5,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "vd_worker_entries": {
+    "2": {
+      "entry": "0x80116ae8",
+      "call": "0x80116ae8",
+      "gap_bytes": 0,
+      "entry_word_known": true
+    },
+    "3": {
+      "entry": "0x80116acc",
+      "call": "0x80116ad0",
+      "gap_bytes": 4,
+      "entry_word_known": false
+    }
+  },
+  "vd_branch_successors": [
+    {
+      "site": "0x80115d74",
+      "branch": "BNE",
+      "registers": [
+        18,
+        19
+      ],
+      "equal": "0x80115d7c",
+      "unequal": "0x80115ed4"
+    },
+    {
+      "site": "0x80115ecc",
+      "branch": "BEQ",
+      "registers": [
+        18,
+        19
+      ],
+      "equal": "0x80115d7c",
+      "unequal": "0x80115ed4"
+    }
+  ],
+  "selected_transfers": {
+    "LensDataServer_SetReleaseShutterClose": [],
+    "LensDataServer_SetReleaseShutterOpen": [
+      {
+        "site": "0x8011388c",
+        "kind": "call",
+        "target": "0x80111214"
+      }
+    ],
+    "LensDataServer_SetReleaseShutterOpenMoveOnly": [
+      {
+        "site": "0x801138e4",
+        "kind": "call",
+        "target": "0x80116af8"
+      }
+    ],
+    "LensDataServer_SetReleaseShutterCloseMoveOnly": [
+      {
+        "site": "0x8011397c",
+        "kind": "call",
+        "target": "0x80116af8"
+      }
+    ],
+    "LensDataServer_ComSetReleaseShutterOpen": [
+      {
+        "site": "0x80113a1c",
+        "kind": "call",
+        "target": "0x80111214"
+      }
+    ],
+    "LensDataServer_ComSetReleaseShutterClose": [
+      {
+        "site": "0x80113a68",
+        "kind": "call",
+        "target": "0x80111214"
+      }
+    ],
+    "LensDataServer_VdSyncRegularCommunicationAf": [
+      {
+        "site": "0x80114724",
+        "kind": "call",
+        "target": "0x80111214"
+      }
+    ],
+    "LensDataServer_VdSyncRegularCommunication": [
+      {
+        "site": "0x80115d48",
+        "kind": "call",
+        "target": "0x80111214"
+      },
+      {
+        "site": "0x80115e24",
+        "kind": "call",
+        "target": "0x80113a40"
+      },
+      {
+        "site": "0x80115ea4",
+        "kind": "call",
+        "target": "0x80111214"
+      }
+    ],
+    "LensComThreadService_LensComThreadMain": [
+      {
+        "site": "0x80116a4c",
+        "kind": "call",
+        "target": "0x80113a40"
+      },
+      {
+        "site": "0x80116a5c",
+        "kind": "call",
+        "target": "0x801139f4"
+      },
+      {
+        "site": "0x80116ad0",
+        "kind": "call",
+        "target": "0x80115c8c"
+      },
+      {
+        "site": "0x80116ae8",
+        "kind": "call",
+        "target": "0x80114700"
+      }
+    ],
+    "LensComThreadService_LensCommunicationSendMessage": [
+      {
+        "site": "0x80116b10",
+        "kind": "call",
+        "target": "0x80125d0c"
+      }
+    ],
+    "MessageQueue_Send": [
+      {
+        "site": "0x80125d0c",
+        "kind": "jump",
+        "target": "0x800d7c04"
+      }
+    ],
+    "CaptureLensControlService_RequestReleaseShutterClose": [],
+    "CaptureLensControlService_ReqestReleaseShutterOpen": [
+      {
+        "site": "0x8042dfd0",
+        "kind": "jump",
+        "target": "0x80113860"
+      },
+      {
+        "site": "0x8042dfd8",
+        "kind": "call",
+        "target": "0x80116af8"
+      },
+      {
+        "site": "0x8042dfe8",
+        "kind": "jump",
+        "target": "0x80113860"
+      }
+    ],
+    "CaptureLensControlService_ReqestShutterOpen": [
+      {
+        "site": "0x8042e1a4",
+        "kind": "jump",
+        "target": "0x801138c4"
+      }
+    ],
+    "CaptureLensControlService_RequestShutterClose": [
+      {
+        "site": "0x8042e1ac",
+        "kind": "jump",
+        "target": "0x8011395c"
+      }
+    ]
+  }
+}

@@ -203,6 +203,9 @@
 <h3 id="af-exit-sites">AF 종료 신호를 어디서 보내는가</h3>
 <p><span class="badge static">공개 기록 대조</span> 공개된 AF 함수 42개에서 이벤트 설정 호출을 여덟 곳 찾았습니다. AF 작업 스레드에서 직접 호출을 따라가면 이 중 네 곳이 연결됩니다. 이벤트 설정 호출과 <code>CAFDataServer_AFStop</code> 호출이 가까이 있는 곳이 두 군데입니다. 일반 스캔에서는 12바이트, 워블 스캔에서는 16바이트 차이입니다.</p>
 <p>이 거리는 코드 주소 차이입니다. 기존 시험에서는 같은 이벤트 설정 함수로 잠든 시퀀스를 깨우고(<code>0x10</code>) 종료를 기다렸습니다(<code>0x08</code>). 두 스캔의 호출에 어떤 이벤트 객체와 마스크가 쓰이는지는 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-exit-sites.md">근거와 반례·재현 방법</a> · <a href="analysis/af-exit-sites.json">호출 위치와 경로</a></p>
+<h3 id="shutter-routes">렌즈 작업자는 어디에서 셔터 닫기를 요청하나</h3>
+<p><span class="badge static">공개 기록 대조</span> 렌즈 작업자에는 셔터 열기와 닫기 함수를 직접 부르는 지점이 하나씩 있습니다. 일반 VD 동기화 통신에는 닫기 함수를 부르는 곳이 하나 더 있고, AF용 VD 통신에는 두 호출 모두 없습니다.</p>
+<p>일반 VD 함수에서 두 조건 분기가 같은 레지스터 쌍을 비교합니다. 각 비교에서 값이 같으면 닫기 호출보다 앞쪽으로, 다르면 뒤쪽으로 갑니다. 앞쪽 도착점에서 닫기 호출까지 이어지는 조건과 실제 셔터 동작은 확인하지 못했습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/shutter-routes.md">호출 위치와 메시지 번호의 한계</a> · <a href="analysis/shutter-routes.json">분기 계산 결과</a></p>
 </section>
 
 <section id="reading">
