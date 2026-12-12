@@ -1,0 +1,359 @@
+{
+  "scope": "Q7 1.01 public patch medians only. Filter 0, v=512. Compare rounded Y to neutral JPEG records. No firmware, image or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "input_half_step": 5e-05,
+  "monotonicity": {
+    "basic_steps": 4095,
+    "min_basic_step": 0,
+    "grid_edges": 1944,
+    "min_edge_before_scale_255_over_4095x256": 179
+  },
+  "gain_only": {
+    "split": 1.034,
+    "at_split": [
+      {
+        "patch": 9,
+        "camera": 174,
+        "y": 172.394976,
+        "bounds": [
+          172.385096,
+          172.404856
+        ]
+      },
+      {
+        "patch": 23,
+        "camera": 102,
+        "y": 103.649374,
+        "bounds": [
+          103.618887,
+          103.679862
+        ]
+      }
+    ],
+    "min_error_at_or_below": 2,
+    "min_error_at_or_above": 2,
+    "lower_bound": 2,
+    "attained_on_closed_interval": [
+      1.034,
+      1.04
+    ]
+  },
+  "four_patches_by_gain": {
+    "1.0": {
+      "pairs_checked": 6,
+      "order_low_to_high": [
+        23,
+        9,
+        12,
+        6
+      ],
+      "inversions": [
+        [
+          12,
+          6
+        ]
+      ],
+      "same_rounded_y_for_entire_boxes": [
+        [
+          12,
+          6
+        ]
+      ],
+      "worst_abs_error_round_y": 4,
+      "min_worst_abs_error_nondecreasing_curve": 1,
+      "curve_changes_from_camera_patch_and_level": [
+        [
+          12,
+          205
+        ],
+        [
+          6,
+          205
+        ]
+      ],
+      "witnesses": [
+        {
+          "patch": 6,
+          "camera": 204,
+          "y": 202.206338,
+          "bounds": [
+            202.204946,
+            202.212615
+          ]
+        },
+        {
+          "patch": 9,
+          "camera": 174,
+          "y": 170.233946,
+          "bounds": [
+            170.224329,
+            170.243563
+          ]
+        },
+        {
+          "patch": 12,
+          "camera": 206,
+          "y": 202.165934,
+          "bounds": [
+            202.151618,
+            202.180251
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "y": 101.489727,
+          "bounds": [
+            101.446247,
+            101.533207
+          ]
+        }
+      ]
+    },
+    "1.034": {
+      "pairs_checked": 6,
+      "order_low_to_high": [
+        23,
+        9,
+        6,
+        12
+      ],
+      "inversions": [],
+      "same_rounded_y_for_entire_boxes": [],
+      "worst_abs_error_round_y": 2,
+      "min_worst_abs_error_nondecreasing_curve": 0,
+      "curve_changes_from_camera_patch_and_level": [],
+      "witnesses": [
+        {
+          "patch": 6,
+          "camera": 204,
+          "y": 204.007627,
+          "bounds": [
+            204.005443,
+            204.009811
+          ]
+        },
+        {
+          "patch": 9,
+          "camera": 174,
+          "y": 172.394976,
+          "bounds": [
+            172.385096,
+            172.404856
+          ]
+        },
+        {
+          "patch": 12,
+          "camera": 206,
+          "y": 204.570919,
+          "bounds": [
+            204.559323,
+            204.582385
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "y": 103.649374,
+          "bounds": [
+            103.618887,
+            103.679862
+          ]
+        }
+      ]
+    },
+    "1.04": {
+      "pairs_checked": 6,
+      "order_low_to_high": [
+        23,
+        9,
+        6,
+        12
+      ],
+      "inversions": [],
+      "same_rounded_y_for_entire_boxes": [],
+      "worst_abs_error_round_y": 2,
+      "min_worst_abs_error_nondecreasing_curve": 0,
+      "curve_changes_from_camera_patch_and_level": [],
+      "witnesses": [
+        {
+          "patch": 6,
+          "camera": 204,
+          "y": 204.322088,
+          "bounds": [
+            204.312306,
+            204.333003
+          ]
+        },
+        {
+          "patch": 9,
+          "camera": 174,
+          "y": 172.760476,
+          "bounds": [
+            172.750539,
+            172.774058
+          ]
+        },
+        {
+          "patch": 12,
+          "camera": 206,
+          "y": 204.983961,
+          "bounds": [
+            204.972428,
+            204.995494
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "y": 104.019199,
+          "bounds": [
+            103.97398,
+            104.064418
+          ]
+        }
+      ]
+    }
+  },
+  "full_chart_by_gain": {
+    "1.0": {
+      "pairs_checked": 276,
+      "order_low_to_high": [
+        24,
+        13,
+        23,
+        10,
+        1,
+        4,
+        8,
+        15,
+        22,
+        14,
+        3,
+        18,
+        9,
+        17,
+        5,
+        7,
+        21,
+        2,
+        12,
+        6,
+        11,
+        20,
+        16,
+        19
+      ],
+      "inversions": [
+        [
+          12,
+          6
+        ]
+      ],
+      "same_rounded_y_for_entire_boxes": [
+        [
+          12,
+          6
+        ]
+      ],
+      "worst_abs_error_round_y": 4,
+      "min_worst_abs_error_nondecreasing_curve": 1,
+      "curve_changes_from_camera_patch_and_level": [
+        [
+          12,
+          205
+        ],
+        [
+          6,
+          205
+        ]
+      ]
+    },
+    "1.034": {
+      "pairs_checked": 276,
+      "order_low_to_high": [
+        24,
+        13,
+        23,
+        10,
+        1,
+        4,
+        8,
+        15,
+        22,
+        14,
+        3,
+        18,
+        9,
+        17,
+        5,
+        7,
+        21,
+        2,
+        6,
+        12,
+        11,
+        20,
+        16,
+        19
+      ],
+      "inversions": [],
+      "same_rounded_y_for_entire_boxes": [
+        [
+          23,
+          10
+        ]
+      ],
+      "worst_abs_error_round_y": 2,
+      "min_worst_abs_error_nondecreasing_curve": 0,
+      "curve_changes_from_camera_patch_and_level": []
+    },
+    "1.04": {
+      "pairs_checked": 276,
+      "order_low_to_high": [
+        24,
+        13,
+        23,
+        10,
+        1,
+        4,
+        8,
+        15,
+        22,
+        14,
+        3,
+        18,
+        9,
+        17,
+        5,
+        7,
+        21,
+        2,
+        6,
+        12,
+        11,
+        20,
+        16,
+        19
+      ],
+      "inversions": [],
+      "same_rounded_y_for_entire_boxes": [
+        [
+          23,
+          10
+        ],
+        [
+          14,
+          3
+        ]
+      ],
+      "worst_abs_error_round_y": 2,
+      "min_worst_abs_error_nondecreasing_curve": 0,
+      "curve_changes_from_camera_patch_and_level": []
+    }
+  }
+}

@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-13T02:01:56+09:00",
+  "updated_at": "2026-12-13T03:04:32+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -134,7 +134,11 @@
         "docs/monochrome-patch.md",
         "analysis/monochrome-patch.json",
         "tools/check_monochrome_patch.py",
-        "tests/test_monochrome_patch.py"
+        "tests/test_monochrome_patch.py",
+        "docs/monochrome-luma.md",
+        "analysis/monochrome-luma.json",
+        "tools/check_monochrome_luma.py",
+        "tests/test_monochrome_luma.py"
       ],
       "gaps": [
         "Cross Processing dynamic +0x164/+0x174 gain rules across ISO sensitivities",
@@ -144,7 +148,8 @@
       "next_actions": [
         "Keep color tables and studio port synchronized via firmware-color-studio check_port.py",
         "동일성을 확인한 Q7 원본에서 Natural 격자 입력 (1060, 179, 2876)의 음수 처리와 무채색 두 점의 색차를 대조합니다.",
-        "동일성이 확인된 Q7 원본에서 모노톤 필터 0·6·7번의 행 합 보정, 0·8번 격자 반례, 5번 패치에 쓰인 네 꼭짓점과 FC1 색차 설정을 대조합니다. 일반 촬영·RAW 현상에서 JPEG 압축 전에 색차를 고정하는 분기가 있는지 확인합니다."
+        "동일성이 확인된 Q7 원본에서 모노톤 필터 0·6·7번의 행 합 보정, 0·8번 격자 반례, 5번 패치에 쓰인 네 꼭짓점과 FC1 색차 설정을 대조합니다. 일반 촬영·RAW 현상에서 JPEG 압축 전에 색차를 고정하는 분기가 있는지 확인합니다.",
+        "같은 촬영본의 개별 표본에서 모노톤 6·12번을 픽셀별로 변환한 뒤 중앙값 순서를 비교합니다. 동일성이 확인된 원본에서는 RAW 현상 시 기본 감마 앞의 채널별 이득과 격자 뒤 Y 변환 설정을 대조합니다."
       ]
     },
     "autofocus": {
@@ -332,7 +337,8 @@
     "2026-12-12 공개 기록 대조. AF 함수 42개의 직접 호출 765건에서 이벤트 설정 호출 여덟 곳을 찾았습니다. AF 작업 스레드에서 직접 호출로 연결된 네 곳 중 두 곳은 일반·워블 스캔의 CAFDataServer_AFStop 호출과 각각 12·16바이트 떨어져 있습니다. 기존 시험에서는 EventFlag_Set으로 0x10을 설정하고 0x08을 기다렸습니다. 주소 순서로는 종료 신호 발신자를 확정할 수 없습니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-12 공개 기록 대조. 행렬 출력 G′가 127 이하일 때 암부 채도 배율은 1보다 작아집니다. Natural 채도 0, v=512에서 729점 중 315점이 해당하고 313점의 Cb 또는 Cr가 달라집니다. 음수 G′를 내림하면 합계는 같아도 177점의 배율이 달라집니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-13 공개 기록 대조. 모노톤 기본 필터 0번의 행 합을 256으로 맞추면 키·대비 0, v=512에서 행렬 직후 706점, 감마 직후 613점의 RGB가 일치하지 않습니다. 1~8번을 계산에 대입하면 6·7번은 729점 모두 일치합니다. 기존 카메라 JPEG의 모노톤 24패치 대표값은 모두 R=G=B입니다. 격자와 패치 차이의 관계는 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
-    "2026-12-13 공개 기록 대조. 같은 DNG의 화이트밸런스 적용 후 입력으로 모노톤 오프라인 모델의 24개 패치 출력을 재현했습니다. 20개에서 반올림 전 RGB가 다르고, 5번만 반올림 후 (175, 175, 176)으로 차이가 남습니다. 입력 ±0.00005 범위에서 5번을 포함한 22개 결과가 고정됩니다. 22·23번은 반례입니다. 카메라 JPEG의 5번은 (179, 179, 179)입니다. 원본 재실행과 실기 확인은 하지 않았습니다."
+    "2026-12-13 공개 기록 대조. 같은 DNG의 화이트밸런스 적용 후 입력으로 모노톤 오프라인 모델의 24개 패치 출력을 재현했습니다. 20개에서 반올림 전 RGB가 다르고, 5번만 반올림 후 (175, 175, 176)으로 차이가 남습니다. 입력 ±0.00005 범위에서 5번을 포함한 22개 결과가 고정됩니다. 22·23번은 반례입니다. 카메라 JPEG의 5번은 (179, 179, 179)입니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
+    "2026-12-13 공개 기록 대조. 모노톤 24개 패치의 276쌍 중 12·6번만 모델 Y와 카메라 JPEG 대표값의 순서가 반대입니다. 입력 ±0.00005를 허용해도 역전이 남습니다. 0~255 기준 최대 절대 오차의 최솟값은 비감소 출력 곡선만 쓰면 1, 선형 RGB 공통 배율만 바꾸면 2입니다. 1.034~1.04배 구간 전체가 오차 2를 달성합니다. 1.04배 뒤 반올림 전 곡선을 함께 맞추면 24개 모두 일치할 수 있습니다. 실제 카메라의 이득이나 픽셀별 처리 방식은 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다."
   ],
   "validation": [
     {
