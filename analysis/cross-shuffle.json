@@ -1,0 +1,50 @@
+{
+  "elf_sha256": "a973912dbce5c8e09422c0009892dd47e1d7088e8bd8c9020f2a9c8804149796",
+  "seeds_per_code": 260,
+  "shuffle_cases": 780,
+  "record_counts": {
+    "0": {
+      "0x80c53fac": 164,
+      "0x804dbd44": 18,
+      "0x804dbd7c": 33,
+      "0x804dbd0c": 8,
+      "0x804dbd60": 24,
+      "0x804dbd28": 13
+    },
+    "8": {
+      "0x80c53fac": 164,
+      "0x804dbd44": 18,
+      "0x804dbd7c": 33,
+      "0x804dbd0c": 8,
+      "0x804dbd60": 24,
+      "0x804dbd28": 13
+    },
+    "9": {
+      "0x80c53fac": 164,
+      "0x804dbcb8": 18,
+      "0x804dbcf0": 33,
+      "0x804dbc80": 8,
+      "0x804dbcd4": 24,
+      "0x804dbc9c": 13
+    }
+  },
+  "generated_rgb_orders": {
+    "012": 99,
+    "021": 84,
+    "102": 75,
+    "120": 81,
+    "201": 63,
+    "210": 90
+  },
+  "shuffle_sha256": "1f7a49407bd14c4068924af17fe5767869a791f3d1343fdc23eda0c13a9055dc",
+  "user_slots": [
+    4,
+    5,
+    6
+  ],
+  "shot_code": 7,
+  "recent_context": 8,
+  "readback_cases": 8,
+  "disabled_controls": 2,
+  "scope": "Synthetic counter, private storage and user slots. As-shot prefix only. No UI, persistence, real seed distribution, ISP or JPEG."
+}

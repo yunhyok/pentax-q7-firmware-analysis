@@ -137,6 +137,36 @@ python tools/decode_segments.py fwdc603p.bin --output-dir .private/q7-check
 python tools/check_cross_processing.py .private/q7-check/E04.bin --compare analysis/cross-processing.json
 ```
 
+### 셔플과 저장값 복원
+
+**셔플은 고정 레코드를 선택하거나 매번 조정값을 생성합니다.** Q7 1.01의 `CreateImageId`에 갱신 플래그 1과 선택 코드 0·8·9를 넣었습니다. 각 코드에 같은 시드 260개를 사용했습니다. 이 숫자는 동작을 비교할 시험 조건이며 실제 촬영 빈도를 뜻하지 않습니다.
+
+| 선택 경로 | 코드 0·8에서 각각 | 코드 9에서 | 결과 |
+|---|---:|---:|---|
+| 고정값 선택 | 96건 | 96건 | 0과 8은 같은 5개 레코드, 9는 별도의 5개 레코드 |
+| 조정값 생성 | 164건 | 164건 | 3개 코드 모두 같은 시드에서 같은 조정값과 RGB 순열 |
+
+원본 난수 함수(`0x80b01024`)와 Box–Muller 변환(`0x804217f8`)을 실행했습니다. 첫 변환의 두 번째 출력에 1,000을 곱하고 정수로 잘라 절댓값을 취한 뒤 6으로 나눈 나머지가 RGB 순열 번호입니다. 이어서 뽑은 난수 하나를 8, 9, 10, 11, 12 순서로 나눕니다. **처음으로 나머지가 0이 되는 단계**에서 고정 레코드를 선택합니다. 이때는 레코드에 들어 있는 RGB 번호를 사용합니다.
+
+어느 수로도 나누어떨어지지 않으면 변환을 여섯 번 더 실행해 모드, 채도, 색상, 키, 대비, 샤프니스를 차례로 정합니다. 이 경로에서 RGB 순열 6개가 모두 나왔습니다. 독립 계산식으로 780건의 분기·순열 번호·최종 난수 상태와 동적으로 생성한 492건의 조정값을 대조했습니다. 780건 모두 선택된 레코드에서 설정 구조체와 촬영 기록으로 전달된 값, `GetRgbToneTables`가 반환한 RGB 표 주소도 일치했습니다.
+
+**저장값 복원**은 서로 다른 셔플 결과 다섯 개로 검사했습니다. 세 개는 합성 사용자 슬롯에 넣고 나머지는 촬영 기록과 최근 기록에 따로 두었습니다. `GetCurrentParameterSet`(`0x8040d5c4`)과 `ImageQualityService_UpdateAsShot`(`0x8042b538`)를 실행했습니다. 후자는 선택 함수가 복귀한 직후에 멈췄습니다.
+
+- 설정의 `+0x218`이 0일 때 코드 4~6은 사용자 슬롯 세 개를 읽습니다. `+0x22c`가 1이면 촬영 기록의 `+0x1860`을 복사해 코드 7로 복원합니다.
+- `+0x218`이 8이면 위 네 경우 모두 코드 7로 분기한 뒤 최근 기록(`0x80c53fcc`)을 사용합니다. 여기서 8은 설정 필드의 값이며 셔플 입력 코드 8과 별개입니다.
+- 총 8건의 복원 값이 일치했습니다. 코드 0에서 `+0x227`을 0으로 둔 경우와 코드 4에서 `+0x1ec`를 2로 둔 경우에는 선택 함수를 호출하지 않았습니다. 두 대조군 모두 `+0x190`과 `+0x218`은 0입니다.
+
+시계와 스레드별 난수 저장 공간은 모의 처리했습니다. 메뉴에서 각 코드로 진입하는 조건, 즐겨찾기의 영구 저장, 실기 JPEG는 확인하지 않았습니다.
+
+[검증 코드](../tools/check_cross_shuffle.py) · [실행 기록](../analysis/cross-shuffle.json) · [펌웨어 없이 하는 회귀 검사](../tests/test_cross_shuffle.py)
+
+위에서 압축 해제한 파일과 원본 배포 파일로 분석용 ELF를 만든 뒤 대조합니다.
+
+```bash
+python tools/build_analysis_elf.py fwdc603p.bin --decoded-dir .private/q7-check --output .private/q7-check/main-expanded.elf
+python tools/check_cross_shuffle.py .private/q7-check/main-expanded.elf --compare analysis/cross-shuffle.json
+```
+
 ## 3차원 표 뒤의 단계: 하이라이트 채도 억제
 
 `ImageQualityService_SetupChromaSuppression` (`0x80429108`)이 서술자 ID `0xca`(0x3c바이트)를 보냅니다. 내용은 `ResolutionControlService_SetupChromaSuppressionParam` (`0x8041fda8`)이 `arcntChromaSuppression`에서 `SvdToSvIndex(감도)`번째 기록을 골라 `+0x18`…`+0x38`에 그대로 옮긴 것입니다. 기록 31개가 모두 같으므로 감도와 무관합니다. 각 값의 뜻은 펌웨어에서 읽지 못했습니다(**정적 분석**: 값과 전달 경로까지).
