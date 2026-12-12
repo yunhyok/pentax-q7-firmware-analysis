@@ -1,0 +1,171 @@
+{
+  "scope": "Q7 1.01 public records and opaque rectangle permutations only. No new native run, cache data or LCD.",
+  "source_commit": "5f112334991f4b4bd5f6e954180159f6ec2915e9",
+  "order_digits": [
+    "top",
+    "left",
+    "bottom",
+    "right",
+    "inside"
+  ],
+  "final_frames_fields": [
+    "different_bytes_from_reference",
+    "orders"
+  ],
+  "probe_x_relative_y_after_steps_1_to_4": [
+    [
+      716,
+      4
+    ],
+    [
+      0,
+      6
+    ],
+    [
+      0,
+      44
+    ],
+    [
+      716,
+      4
+    ]
+  ],
+  "srgb-highlight": {
+    "row_y": 64,
+    "refreshes_checked": 2,
+    "verified_frame_hashes": 5,
+    "changed_bytes": [
+      4320,
+      4472,
+      7352,
+      7504,
+      34560
+    ],
+    "orders": 120,
+    "final_frames": [
+      [
+        0,
+        40
+      ],
+      [
+        8,
+        20
+      ],
+      [
+        1424,
+        20
+      ],
+      [
+        1432,
+        40
+      ]
+    ],
+    "request_steps": [
+      2,
+      4,
+      5
+    ],
+    "matches_request_steps_alone": 12,
+    "matches_frames_at_fixed_steps": [
+      "12345",
+      "12435",
+      "21345",
+      "21435"
+    ],
+    "matches_each_request_count_in_isolation": [
+      6,
+      12,
+      72
+    ],
+    "matches_first_two_request_counts": [
+      "12345"
+    ],
+    "matches_counts_following_requests": [
+      "12345"
+    ],
+    "probe_values": [
+      77,
+      77,
+      79,
+      79
+    ],
+    "matches_four_probes": [
+      "12345"
+    ],
+    "swaps_hidden_if_step_omitted": [
+      "21345",
+      "13245",
+      "12435",
+      "12354"
+    ]
+  },
+  "adobergb-highlight": {
+    "row_y": 112,
+    "refreshes_checked": 2,
+    "verified_frame_hashes": 5,
+    "changed_bytes": [
+      4320,
+      4472,
+      7352,
+      7504,
+      34560
+    ],
+    "orders": 120,
+    "final_frames": [
+      [
+        0,
+        40
+      ],
+      [
+        8,
+        20
+      ],
+      [
+        1424,
+        20
+      ],
+      [
+        1432,
+        40
+      ]
+    ],
+    "request_steps": [
+      2,
+      4,
+      5
+    ],
+    "matches_request_steps_alone": 12,
+    "matches_frames_at_fixed_steps": [
+      "12345",
+      "12435",
+      "21345",
+      "21435"
+    ],
+    "matches_each_request_count_in_isolation": [
+      6,
+      12,
+      72
+    ],
+    "matches_first_two_request_counts": [
+      "12345"
+    ],
+    "matches_counts_following_requests": [
+      "12345"
+    ],
+    "probe_values": [
+      77,
+      77,
+      79,
+      79
+    ],
+    "matches_four_probes": [
+      "12345"
+    ],
+    "swaps_hidden_if_step_omitted": [
+      "21345",
+      "13245",
+      "12435",
+      "12354"
+    ]
+  }
+}
