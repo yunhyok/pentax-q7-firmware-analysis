@@ -1,0 +1,101 @@
+{
+  "scope": "Q7 1.01 Monochrome, key and contrast 0, v=512. Public grid model before interpolation. Separate published chart data. No native replay or device test.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca"
+  },
+  "nodes_per_filter": 729,
+  "filters": [
+    {
+      "index": 0,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 706,
+      "unequal_before_gamma": 613,
+      "unequal_after_gamma": 613,
+      "max_spread_after_gamma": 71
+    },
+    {
+      "index": 1,
+      "diagonal_adjustment": -1,
+      "unequal_after_matrix": 701,
+      "unequal_before_gamma": 404,
+      "unequal_after_gamma": 404,
+      "max_spread_after_gamma": 86
+    },
+    {
+      "index": 2,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 703,
+      "unequal_before_gamma": 602,
+      "unequal_after_gamma": 602,
+      "max_spread_after_gamma": 98
+    },
+    {
+      "index": 3,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 709,
+      "unequal_before_gamma": 604,
+      "unequal_after_gamma": 604,
+      "max_spread_after_gamma": 66
+    },
+    {
+      "index": 4,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 707,
+      "unequal_before_gamma": 422,
+      "unequal_after_gamma": 422,
+      "max_spread_after_gamma": 62
+    },
+    {
+      "index": 5,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 708,
+      "unequal_before_gamma": 609,
+      "unequal_after_gamma": 609,
+      "max_spread_after_gamma": 64
+    },
+    {
+      "index": 6,
+      "diagonal_adjustment": 0,
+      "unequal_after_matrix": 0,
+      "unequal_before_gamma": 0,
+      "unequal_after_gamma": 0,
+      "max_spread_after_gamma": 0
+    },
+    {
+      "index": 7,
+      "diagonal_adjustment": 0,
+      "unequal_after_matrix": 0,
+      "unequal_before_gamma": 0,
+      "unequal_after_gamma": 0,
+      "max_spread_after_gamma": 0
+    },
+    {
+      "index": 8,
+      "diagonal_adjustment": 1,
+      "unequal_after_matrix": 707,
+      "unequal_before_gamma": 294,
+      "unequal_after_gamma": 293,
+      "max_spread_after_gamma": 41
+    }
+  ],
+  "chart_srgb_255": {
+    "patches": 24,
+    "camera_non_neutral": [],
+    "model_non_neutral": [
+      {
+        "patch": 5,
+        "model": [
+          175,
+          175,
+          176
+        ],
+        "camera": [
+          179,
+          179,
+          179
+        ]
+      }
+    ]
+  }
+}
