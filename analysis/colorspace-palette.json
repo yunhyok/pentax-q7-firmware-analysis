@@ -1,0 +1,96 @@
+{
+  "scope": "Q7 1.01 public indexed-frame counts. No new native run, RGB values or LCD observations.",
+  "source_commit": "9732ee50c6f4dbd74ac3846b9813a92c93865890",
+  "palette_indices": [
+    1,
+    2
+  ],
+  "sRGB": {
+    "before": [
+      1808,
+      1538
+    ],
+    "after": [
+      1297,
+      1167
+    ],
+    "omitted": [
+      511,
+      371
+    ],
+    "retained": [
+      "1297/1808",
+      "1167/1538"
+    ]
+  },
+  "s": {
+    "before": [
+      329,
+      234
+    ],
+    "after": [
+      253,
+      172
+    ],
+    "omitted": [
+      76,
+      62
+    ],
+    "retained": [
+      "253/329",
+      "86/117"
+    ]
+  },
+  "RGB_letters": {
+    "before": [
+      1479,
+      1304
+    ],
+    "after": [
+      1044,
+      995
+    ],
+    "omitted": [
+      435,
+      309
+    ],
+    "retained": [
+      "12/17",
+      "995/1304"
+    ]
+  },
+  "RGB_letters_width_model": {
+    "width_ratios_R_G_B": [
+      "21/29",
+      "25/34",
+      "21/29"
+    ],
+    "G_index_1_min_max": [
+      0,
+      950
+    ],
+    "G_splits": 951,
+    "by_index": [
+      {
+        "expected_min_max": [
+          "1071",
+          "533228/493"
+        ],
+        "observed_minus_expected_min_max": [
+          "-18536/493",
+          "-27"
+        ]
+      },
+      {
+        "expected_min_max": [
+          "27384/29",
+          "470753/493"
+        ],
+        "observed_minus_expected_min_max": [
+          "19782/493",
+          "1471/29"
+        ]
+      }
+    ]
+  }
+}

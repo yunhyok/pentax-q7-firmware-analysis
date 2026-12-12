@@ -215,6 +215,7 @@
 <tr><th scope="row">2비트 글리프 → 팔레트 번호, “sRGB” 기본 크기 그리기</th><td><span class="badge ok">확인</span> <span class="badge model">모델</span></td><td><a href="colorspace-glyph-report.html#pixels">④</a></td></tr>
 <tr><th scope="row">48×48 속성 요청 관측과 축소 렌더러의 프레임 전체</th><td><span class="badge ok">확인</span> <span class="badge model">모델</span></td><td><a href="colorspace-attributes-report.html#pixels">⑤ 48×48·컨텍스트</a></td></tr>
 <tr><th scope="row">48×48 글자 축소에서 원본 열을 고르는 규칙</th><td><span class="badge model">모델</span></td><td><a href="#sampling">공개 기록 대조</a></td></tr>
+<tr><th scope="row">축소 전후 팔레트 번호별 픽셀 수 비교</th><td><span class="badge model">모델</span></td><td><a href="#palette-counts">공개 기록 대조</a></td></tr>
 <tr><th scope="row">등록 슬롯에 따른 활성 컨텍스트 선택</th><td><span class="badge ok">확인</span> <span class="badge model">모델</span></td><td><a href="colorspace-attributes-report.html#binding">⑤</a></td></tr>
 <tr><th scope="row">글자가 화면 가장자리에 걸칠 때의 픽셀 (일곱 위치, 행 시작 주소 우선 검사)</th><td><span class="badge ok">확인</span> <span class="badge model">모델</span></td><td><a href="colorspace-clip-report.html#cases">⑥ 가장자리 처리</a></td></tr>
 <tr><th scope="row">카메라가 실제로 할당하는 버퍼 ID와 등록 내용 (시험은 17·18)</th><td><span class="badge open">미확인</span></td><td><a href="colorspace-attributes-report.html#binding">⑤</a></td></tr>
@@ -228,6 +229,9 @@
 <h3 id="sampling">48×48 글자 축소에서 원본 열을 고르는 규칙</h3>
 <p>색공간 메뉴의 sRGB 네 글자를 축소할 때 Q16 계산은 85열 중 7열에서 정확한 중심 좌표를 내림한 값보다 한 열 왼쪽을 고릅니다. 중심이 정수 경계에 놓이면 내림은 오른쪽 열을 고릅니다. 예를 들어 첫 글자의 두 번째 출력 열은 정확한 중심이 2인데, Q16은 간격을 소수점 아래 16비트까지만 남겨 원본 열 1을 선택합니다.</p>
 <p>첫 글자는 계산한 18열이 공개 기록과 일치했습니다. 나머지 세 글자는 기록된 폭으로 계산했습니다. 원본을 다시 실행하거나 실제 픽셀 차이를 측정하지 않았습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/colorspace-sampling.md">계산식·반례·재현 방법</a> · <a href="analysis/colorspace-sampling.json">열별 차이</a></p>
+<h3 id="palette-counts">축소 뒤 어느 팔레트 번호가 더 많이 남았나</h3>
+<p>기본 크기와 48×48 요청의 픽셀 수를 비교했습니다. 첫 글자 s에서는 팔레트 1이 76.90%, 2가 73.50% 남았습니다. 뒤 세 글자 R·G·B를 합치면 1이 70.59%, 2가 76.30%로 순서가 뒤집힙니다. 두 수치 모두 글자 폭만큼 픽셀 수가 줄어든다고 가정한 범위(72.41~73.53%)를 벗어납니다.</p>
+<p>기존 시험의 집계로는 뒤 세 글자를 각각 나누거나 위 7열의 영향을 판별할 수 없습니다. 실제 팔레트 색과 LCD 출력도 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/colorspace-palette.md">비교 기준과 재현 방법</a> · <a href="analysis/colorspace-palette.json">번호별 집계</a></p>
 <p>배지의 뜻은 <a href="index.html#levels">검증 수준 읽는 법</a>을 보십시오. 실물 카메라에서 실행한 실험은 없습니다.</p>
 </section>
 
