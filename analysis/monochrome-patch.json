@@ -1,0 +1,151 @@
+{
+  "scope": "Q7 1.01 public model, filter 0, v=512. No firmware, photograph or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "patch": 5,
+  "vertices": [
+    {
+      "index": [
+        5,
+        5,
+        5
+      ],
+      "weight": 0.11165625,
+      "rgb12": [
+        2696,
+        2696,
+        2696
+      ]
+    },
+    {
+      "index": [
+        5,
+        5,
+        6
+      ],
+      "weight": 0.718421875,
+      "rgb12": [
+        2729,
+        2728,
+        2730
+      ]
+    },
+    {
+      "index": [
+        5,
+        6,
+        6
+      ],
+      "weight": 0.0504267578125,
+      "rgb12": [
+        3197,
+        3198,
+        3198
+      ]
+    },
+    {
+      "index": [
+        6,
+        6,
+        6
+      ],
+      "weight": 0.1194951171875,
+      "rgb12": [
+        3305,
+        3305,
+        3305
+      ]
+    }
+  ],
+  "luma_255": 175.44497836291134,
+  "before_rounding": [
+    175.4638475110779,
+    175.42237588268628,
+    175.5118712505725
+  ],
+  "bounds_for_half_step_0.00005": [
+    [
+      175.46033627788543,
+      175.46721125324544
+    ],
+    [
+      175.4189143915582,
+      175.42569434002132
+    ],
+    [
+      175.50835989948303,
+      175.51523062590059
+    ]
+  ],
+  "rounded_model": [
+    175,
+    175,
+    176
+  ],
+  "camera_record": [
+    179,
+    179,
+    179
+  ],
+  "zero_chroma_control": [
+    175,
+    175,
+    175
+  ],
+  "same_column_controls": {
+    "R": [
+      175,
+      175,
+      175
+    ],
+    "G": [
+      175,
+      175,
+      175
+    ],
+    "B": [
+      176,
+      176,
+      176
+    ]
+  },
+  "full_chart": {
+    "matched_offline_patches": 24,
+    "unequal_before_rounding": 20,
+    "unequal_after_rounding": [
+      5
+    ],
+    "stable_over_input_boxes": 22,
+    "counterexamples": [
+      {
+        "patch": 22,
+        "minus_0.000049": [
+          152,
+          152,
+          152
+        ],
+        "plus_0.000049": [
+          153,
+          153,
+          153
+        ]
+      },
+      {
+        "patch": 23,
+        "minus_0.000049": [
+          101,
+          101,
+          101
+        ],
+        "plus_0.000049": [
+          102,
+          102,
+          102
+        ]
+      }
+    ]
+  }
+}
