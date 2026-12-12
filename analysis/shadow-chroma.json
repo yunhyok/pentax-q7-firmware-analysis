@@ -1,0 +1,87 @@
+{
+  "scope": "Q7 1.01 public arithmetic model, Natural mode 0, saturation index 4, v=512. Before gamma and interpolation. No native replay or device test.",
+  "color_engine_tables_sha256_lf": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+  "full_lut_rises": 15,
+  "integer_green": {
+    "indices": 1025,
+    "distinct_weights": 897,
+    "rises_as_green_falls": 0,
+    "unity_min_green": 128,
+    "half_max_green": -768
+  },
+  "natural": {
+    "green_row_q8": [
+      -85,
+      403,
+      -62
+    ],
+    "nodes": 729,
+    "below_unity": 315,
+    "changed_cb_or_cr": 313,
+    "below_unity_unchanged_chroma": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        75,
+        75,
+        75
+      ]
+    ],
+    "half": 101,
+    "by_input_green": [
+      {
+        "input_green": 0,
+        "below_unity": 81,
+        "half": 32
+      },
+      {
+        "input_green": 75,
+        "below_unity": 81,
+        "half": 29
+      },
+      {
+        "input_green": 179,
+        "below_unity": 66,
+        "half": 21
+      },
+      {
+        "input_green": 337,
+        "below_unity": 49,
+        "half": 15
+      },
+      {
+        "input_green": 591,
+        "below_unity": 31,
+        "half": 4
+      },
+      {
+        "input_green": 1060,
+        "below_unity": 7,
+        "half": 0
+      },
+      {
+        "input_green": 1845,
+        "below_unity": 0,
+        "half": 0
+      },
+      {
+        "input_green": 2876,
+        "below_unity": 0,
+        "half": 0
+      },
+      {
+        "input_green": 4095,
+        "below_unity": 0,
+        "half": 0
+      }
+    ],
+    "floor_green_instead_of_truncating": {
+      "below_unity": 315,
+      "half": 101,
+      "different_weights": 177
+    }
+  }
+}

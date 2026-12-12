@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-12T22:59:22+09:00",
+  "updated_at": "2026-12-12T23:57:44+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -122,7 +122,11 @@
         "analysis/cross-shuffle.json",
         "analysis/cross-distribution.json",
         "tools/check_cross_distribution.py",
-        "tests/test_cross_distribution.py"
+        "tests/test_cross_distribution.py",
+        "docs/shadow-chroma.md",
+        "analysis/shadow-chroma.json",
+        "tools/check_shadow_chroma.py",
+        "tests/test_shadow_chroma.py"
       ],
       "gaps": [
         "Cross Processing dynamic +0x164/+0x174 gain rules across ISO sensitivities",
@@ -130,7 +134,8 @@
         "In-camera counter distribution, persistent favorite slots and Cross Processing JPEG matching"
       ],
       "next_actions": [
-        "Keep color tables and studio port synchronized via firmware-color-studio check_port.py"
+        "Keep color tables and studio port synchronized via firmware-color-studio check_port.py",
+        "동일성을 확인한 Q7 원본에서 Natural 격자 입력 (1060, 179, 2876)의 음수 처리와 무채색 두 점의 색차를 대조합니다."
       ]
     },
     "autofocus": {
@@ -315,7 +320,8 @@
     "Native SetOsd→I43_SetParam(0x1bc)→AppOsdSetDrawBuffer writes active800eb4d8 from the registry. Distinct syntheticcontexts17/18roll correctly; missing nextslot leaves oldactive and both selector paths useit. Static initial allocation intervals0-7/32-39/64-71 do not establish actual allocation of17/18.",
     "2026-12-12 공개 기록 대조. 색공간 메뉴 48×48 축소의 Q16 계산은 sRGB 85열 중 7열에서 정확한 중심 좌표를 내림한 값보다 한 열 왼쪽을 고릅니다. 첫 글자 18열이 공개 기록과 일치했습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 G의 출력 열 12에서 선택한 원본 열과 실제 팔레트 번호 차이 확인입니다.",
     "2026-12-12 공개 기록 대조. 기본 크기 대비 48×48 요청에서 팔레트 1·2의 픽셀 수는 s에서 76.90%·73.50%, 뒤 세 글자 R·G·B 합계에서 70.59%·76.30% 남았습니다. G의 번호별 분할 951가지를 대조하면 뒤 세 글자의 합계는 폭 비례 모델보다 1이 최소 27개 적고 2가 40개 넘게 많습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 글자별 집계와 Q16 경계 7열의 실제 번호 차이 확인입니다.",
-    "2026-12-12 공개 기록 대조. AF 함수 42개의 직접 호출 765건에서 이벤트 설정 호출 여덟 곳을 찾았습니다. AF 작업 스레드에서 직접 호출로 연결된 네 곳 중 두 곳은 일반·워블 스캔의 CAFDataServer_AFStop 호출과 각각 12·16바이트 떨어져 있습니다. 기존 시험에서는 EventFlag_Set으로 0x10을 설정하고 0x08을 기다렸습니다. 주소 순서로는 종료 신호 발신자를 확정할 수 없습니다. 원본 재실행과 실기 확인은 하지 않았습니다."
+    "2026-12-12 공개 기록 대조. AF 함수 42개의 직접 호출 765건에서 이벤트 설정 호출 여덟 곳을 찾았습니다. AF 작업 스레드에서 직접 호출로 연결된 네 곳 중 두 곳은 일반·워블 스캔의 CAFDataServer_AFStop 호출과 각각 12·16바이트 떨어져 있습니다. 기존 시험에서는 EventFlag_Set으로 0x10을 설정하고 0x08을 기다렸습니다. 주소 순서로는 종료 신호 발신자를 확정할 수 없습니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
+    "2026-12-12 공개 기록 대조. 행렬 출력 G′가 127 이하일 때 암부 채도 배율은 1보다 작아집니다. Natural 채도 0, v=512에서 729점 중 315점이 해당하고 313점의 Cb 또는 Cr가 달라집니다. 음수 G′를 내림하면 합계는 같아도 177점의 배율이 달라집니다. 원본 재실행과 실기 확인은 하지 않았습니다."
   ],
   "validation": [
     {
