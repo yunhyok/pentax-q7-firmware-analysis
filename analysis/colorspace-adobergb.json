@@ -1,0 +1,51 @@
+{
+  "scope": "Q7 1.01 public hashes and conditional sRGB glyph transfer only. No AdobeRGB font attributes, native rerun or LCD observations.",
+  "source_commit": "72e9f7746731ec955992cc6aa6ff1d34dcc56139",
+  "labels": {
+    "ascii_offset_subtracted": 31,
+    "unit_format": "uint16-le",
+    "matches": {
+      "sRGB": {
+        "descriptors": 2,
+        "staged": 4
+      },
+      "AdobeRGB": {
+        "descriptors": 2,
+        "staged": 4
+      }
+    }
+  },
+  "interior": {
+    "x_inclusive": [
+      96,
+      507
+    ],
+    "y_inclusive": [
+      116,
+      155
+    ],
+    "fill_index": 78,
+    "different_if_fill_last": 0,
+    "sufficient_rows": 18
+  },
+  "default": {
+    "rgb_width": 92,
+    "rgb_painted": 2783,
+    "rightmost_x_upper_bound": 507,
+    "min_different_if_text_last": {
+      "17": 36,
+      "18": 93,
+      "40": 2047
+    }
+  },
+  "scaled": {
+    "rgb_width": 67,
+    "rgb_painted": 2039,
+    "rightmost_x_upper_bound": 402,
+    "min_different_if_text_last": {
+      "17": 0,
+      "18": 29,
+      "40": 1503
+    }
+  }
+}

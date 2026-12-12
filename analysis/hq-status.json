@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-13T06:03:15+09:00",
+  "updated_at": "2026-12-13T06:59:57+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -242,7 +242,11 @@
         "docs/colorspace-overlay.md",
         "analysis/colorspace-overlay.json",
         "tools/check_colorspace_overlay.py",
-        "tests/test_colorspace_overlay.py"
+        "tests/test_colorspace_overlay.py",
+        "docs/colorspace-adobergb.md",
+        "analysis/colorspace-adobergb.json",
+        "tools/check_colorspace_adobergb.py",
+        "tests/test_colorspace_adobergb.py"
       ],
       "gaps": [
         "Actual initial context allocation and font setup; initial layer ranges are0-7,32-39,64-71 whereas17/18were supplied lookup-test IDs",
@@ -252,7 +256,8 @@
       "next_actions": [
         "Trace native setup/default-context registration and real layer allocation before joining refresh to glyph execution",
         "동일성이 확인된 원본으로 색공간 선택 강조의 캐시 요청 직전과 GDI 그리기 완료 직후에 버퍼가 일치하는지 대조하고, 아이콘·글자를 함께 그릴 때 순서 판별에 쓴 세 위치가 유지되는지 확인합니다.",
-        "동일성이 확인된 원본으로 한 버퍼에 색공간 선택 강조와 글자·아이콘을 그리는 순서를 추적합니다. (105, 76)과 (113, 76)의 번호, 선택 아이콘이 기존과 같은 번호를 쓰는 횟수, AdobeRGB 여덟 글자의 실제 범위를 대조합니다."
+        "동일성이 확인된 원본으로 한 버퍼에 색공간 선택 강조와 글자·아이콘을 그리는 순서를 추적합니다. (105, 76)과 (113, 76)의 번호, 선택 아이콘이 기존과 같은 번호를 쓰는 횟수, AdobeRGB 여덟 글자의 실제 범위를 대조합니다.",
+        "동일성이 확인된 원본으로 AdobeRGB 요청 직전의 글꼴·크기·간격·팔레트와 글자별 출력 폭을 확인합니다. 조건이 맞으면 같은 버퍼에서 안쪽 칠과 글자 쓰기의 순서, 18행·40행의 차이를 대조합니다."
       ],
       "stable_evidence": {
         "analysis/colorspace-ui.json": "0458e426cab6946683be671b52693cd3c2bb6bbf94ba1d74c4ffd7af2a4f6da0",
@@ -356,7 +361,8 @@
     "2026-12-13 공개 기록 대조. 모노톤 24개 패치의 276쌍 중 12·6번만 모델 Y와 카메라 JPEG 대표값의 순서가 반대입니다. 입력 ±0.00005를 허용해도 역전이 남습니다. 0~255 기준 최대 절대 오차의 최솟값은 비감소 출력 곡선만 쓰면 1, 선형 RGB 공통 배율만 바꾸면 2입니다. 1.034~1.04배 구간 전체가 오차 2를 달성합니다. 1.04배 뒤 반올림 전 곡선을 함께 맞추면 24개 모두 일치할 수 있습니다. 실제 카메라의 이득이나 픽셀별 처리 방식은 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-13 공개 기록 대조. 모노톤 24개 패치에서 기본 감마 앞의 선형 RGB 배율을 채널별로 정하면 최대 밝기 오차의 최솟값은 1단계입니다. 입력 ±0.00005를 허용하고 음이 아닌 배율의 전체 범위를 1,743개 구간으로 나눠도 20번과 23번을 각각 223과 102로 동시에 맞출 수 없습니다. (1.07, 1.01, 1.20)과 (1.083, 1.014, 1.083) 모두 최대 오차 1을 달성합니다. 실제 이득은 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-13 공개 기록 대조. 색공간 메뉴의 선택 강조에서 두 줄의 중간·최종 버퍼 해시 10건이 사각형 계산과 일치합니다. 각 줄에서 다섯 요청의 120가지 순서 중 40가지가 같은 최종 버퍼를 만듭니다. 처음 네 단계에서 세 위치의 팔레트 번호를 총 네 번 읽으면 기록된 순서만 남습니다. 사각형마다 캐시 요청 여부가 유지된다고 가정하면 첫 두 GDI 그리기 완료 후의 변경 바이트 수 4,472와 7,504로도 같은 순서를 가려냅니다. 원본 재실행과 실기 확인은 하지 않았고 실제 캐시 내용은 미확인입니다.",
-    "2026-12-13 공개 기록 대조. 색공간 메뉴의 선택 아이콘과 축소된 sRGB는 두 강조 위치의 사각형 순서 판별점 세 곳을 덮지 않습니다. 잘림 시험의 누락 구간을 정상 위치로 옮기면 (105, 76)은 첫 글자가 나중일 때 1 또는 2, 안쪽 칠이 나중일 때 78로 예측됩니다. 다섯 사각형의 순서를 고정하고 sRGB를 한 묶음으로 그리면 강조 단독 버퍼와 다른 바이트 수는 글자가 안쪽 칠보다 앞설 때 최대 990개, 뒤일 때 최소 2,464개입니다. 실제 합성 순서와 AdobeRGB 글자 범위는 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다."
+    "2026-12-13 공개 기록 대조. 색공간 메뉴의 선택 아이콘과 축소된 sRGB는 두 강조 위치의 사각형 순서 판별점 세 곳을 덮지 않습니다. 잘림 시험의 누락 구간을 정상 위치로 옮기면 (105, 76)은 첫 글자가 나중일 때 1 또는 2, 안쪽 칠이 나중일 때 78로 예측됩니다. 다섯 사각형의 순서를 고정하고 sRGB를 한 묶음으로 그리면 강조 단독 버퍼와 다른 바이트 수는 글자가 안쪽 칠보다 앞설 때 최대 990개, 뒤일 때 최소 2,464개입니다. 실제 합성 순서와 AdobeRGB 글자 범위는 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
+    "2026-12-13 공개 기록 대조. sRGB에서 구한 글자 번호 규칙을 AdobeRGB에 적용한 해시가 영어·프랑스어 자료와 네 번의 갱신 요청 모두에 일치합니다. 끝 세 글자를 sRGB 시험처럼 그린다면 x=96~507, y=116~155 중 임의의 18행에서 78과 다른 칸은 안쪽을 나중에 칠하면 0개, 글자가 나중이면 축소 시 최소 29개, 기본 크기에서 최소 93개입니다. 17행에는 집계와 맞는 축소 반례가 있습니다. AdobeRGB의 실제 속성·폭과 합성 순서는 미확인입니다. 원본 재실행과 실기 확인은 하지 않았습니다."
   ],
   "validation": [
     {

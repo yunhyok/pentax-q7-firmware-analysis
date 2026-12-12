@@ -232,6 +232,9 @@
 <h3 id="overlay">글자와 선택 강조 중 어느 쪽을 나중에 그렸는지 알 수 있나</h3>
 <p>sRGB 줄의 (105, 76)은 첫 글자와 강조 안쪽이 겹치는 곳입니다. 별도 시험을 같은 좌표에 겹친 모델에서는 글자가 나중이면 팔레트 번호가 1 또는 2, 안쪽을 나중에 칠하면 78입니다. (113, 76)은 글자가 투명해 양쪽 모두 78입니다.</p>
 <p>강조만 그린 버퍼와 비교하면 글자가 안쪽 칠보다 앞설 때 최대 990바이트, 뒤일 때 최소 2,464바이트가 달라집니다. 선택 아이콘의 팔레트 번호는 몰라도 두 범위가 겹치지 않습니다. 공개 기록을 이용한 예측이며 원본 재실행이나 실기 관측은 하지 않았습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/colorspace-overlay.md">잘림 시험에서 좌표를 구한 방법과 적용 조건</a> · <a href="analysis/colorspace-overlay.json">합성 순서별 범위</a></p>
+<h3 id="adobergb">AdobeRGB의 앞 다섯 글자 폭을 몰라도 순서를 구별할 수 있나</h3>
+<p>sRGB의 글자 번호 규칙을 AdobeRGB에 적용해 계산한 해시가 두 언어의 자료와 갱신 네 건 모두에서 일치했습니다. 끝의 R·G·B를 기존 sRGB 시험과 같은 방식으로 그린다고 가정하면, 글자 전체가 기본 크기에서는 x=507, 축소하면 x=402를 넘지 않습니다.</p>
+<p>선택 강조 안쪽의 x=96~507, y=116~155 중 어느 18행을 읽어도, 78과 다른 칸은 안쪽을 나중에 칠하면 0개, 글자를 나중에 그리면 축소 크기에서 최소 29개, 기본 크기에서 최소 93개입니다. 실제 AdobeRGB의 속성과 그리기 순서는 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/colorspace-adobergb.md">18행 계산과 17행 반례</a> · <a href="analysis/colorspace-adobergb.json">행 수별 하한</a></p>
 <h3 id="sampling">48×48 글자 축소에서 원본 열을 고르는 규칙</h3>
 <p>색공간 메뉴의 sRGB 네 글자를 축소할 때 Q16 계산은 85열 중 7열에서 정확한 중심 좌표를 내림한 값보다 한 열 왼쪽을 고릅니다. 중심이 정수 경계에 놓이면 내림은 오른쪽 열을 고릅니다. 예를 들어 첫 글자의 두 번째 출력 열은 정확한 중심이 2인데, Q16은 간격을 소수점 아래 16비트까지만 남겨 원본 열 1을 선택합니다.</p>
 <p>첫 글자는 계산한 18열이 공개 기록과 일치했습니다. 나머지 세 글자는 기록된 폭으로 계산했습니다. 원본을 다시 실행하거나 실제 픽셀 차이를 측정하지 않았습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/colorspace-sampling.md">계산식·반례·재현 방법</a> · <a href="analysis/colorspace-sampling.json">열별 차이</a></p>
