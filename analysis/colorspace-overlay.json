@@ -1,0 +1,116 @@
+{
+  "scope": "Q7 1.01 public records. Separate draws mapped to common coordinates. Fixed rectangle order, one sRGB block and one marker. No AdobeRGB glyph model, native rerun or LCD.",
+  "source_commit": "0d7ccd6f5450fc532d2e815e6a32a3c350bad1f2",
+  "sRGB_text_box_xywh": [
+    96,
+    64,
+    85,
+    48
+  ],
+  "rows": {
+    "srgb-highlight": {
+      "marker_box_xywh": [
+        16,
+        64,
+        21,
+        48
+      ],
+      "uncovered_probes_xy": [
+        [
+          0,
+          70
+        ],
+        [
+          0,
+          108
+        ],
+        [
+          716,
+          68
+        ]
+      ]
+    },
+    "adobergb-highlight": {
+      "marker_box_xywh": [
+        16,
+        112,
+        21,
+        48
+      ],
+      "uncovered_probes_xy": [
+        [
+          0,
+          118
+        ],
+        [
+          0,
+          156
+        ],
+        [
+          716,
+          116
+        ]
+      ]
+    }
+  },
+  "sRGB": {
+    "probe_x_inclusive": [
+      105,
+      112
+    ],
+    "probe_y": 76,
+    "index_if_text_first": 78,
+    "indices_if_text_last": [
+      1,
+      2
+    ],
+    "transparent_control_xy": [
+      113,
+      76
+    ],
+    "control_index": 78,
+    "right_half_s_first_12_rows_painted": 16,
+    "max_text_outside_fill": 660,
+    "max_marker_outside_fill": 168,
+    "compared_to_highlight_only": [
+      {
+        "text_after_fill": false,
+        "marker_after_fill": false,
+        "different_bytes_bounds": [
+          0,
+          828
+        ]
+      },
+      {
+        "text_after_fill": false,
+        "marker_after_fill": true,
+        "different_bytes_bounds": [
+          0,
+          990
+        ]
+      },
+      {
+        "text_after_fill": true,
+        "marker_after_fill": false,
+        "different_bytes_bounds": [
+          2464,
+          2632
+        ]
+      },
+      {
+        "text_after_fill": true,
+        "marker_after_fill": true,
+        "different_bytes_bounds": [
+          2464,
+          2794
+        ]
+      }
+    ],
+    "both_overlays_last": {
+      "top_inside_overlap_bytes": 1424,
+      "max_hidden_by_text": 168,
+      "max_hidden_by_marker": 42,
+      "min_remaining_difference_if_top_follows_inside": 1214
+    }
+  }
+}
