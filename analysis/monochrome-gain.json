@@ -1,0 +1,298 @@
+{
+  "scope": "Q7 1.01 Monochrome, filter 0, v=512. One nonnegative gain per channel before basic gamma, clipped at 1. Rounded Y only, public medians. No firmware, photograph or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "input_half_step": 5e-05,
+  "monotonicity": {
+    "basic_steps": 4095,
+    "min_basic_step": 0,
+    "grid_edges": 1944,
+    "min_edge_before_scale_255_over_4095x256": 179
+  },
+  "pair_exclusion": {
+    "cap_for_pair": 16,
+    "split_weights_rgb": [
+      4,
+      16,
+      1
+    ],
+    "terminal_boxes": 1743,
+    "max_depth": 31,
+    "patch_23_too_bright": 911,
+    "patch_20_too_dark": 832,
+    "min_lower_y_23_rounded_down": 102.500166,
+    "max_upper_y_20_rounded_up": 222.499941,
+    "lower_bound_on_worst_rounded_error": 1
+  },
+  "pair_controls": [
+    {
+      "gains_rgb": [
+        1.06,
+        1.06,
+        1.06
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 223,
+          "bounds": [
+            222.8409,
+            222.853176
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 105,
+          "bounds": [
+            105.234729,
+            105.297785
+          ]
+        }
+      ],
+      "worst_abs_error": 3,
+      "error_counts": {
+        "0": 1,
+        "3": 1
+      },
+      "rounded_y_minus_camera": {
+        "20": 0,
+        "23": 3
+      }
+    },
+    {
+      "gains_rgb": [
+        1.01,
+        1.01,
+        1.01
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 220,
+          "bounds": [
+            220.104433,
+            220.114066
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 102,
+          "bounds": [
+            102.082044,
+            102.165967
+          ]
+        }
+      ],
+      "worst_abs_error": 3,
+      "error_counts": {
+        "-3": 1,
+        "0": 1
+      },
+      "rounded_y_minus_camera": {
+        "20": -3,
+        "23": 0
+      }
+    }
+  ],
+  "pair_examples": [
+    {
+      "gains_rgb": [
+        1.07,
+        1.01,
+        1.2
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 222,
+          "bounds": [
+            221.554348,
+            221.560408
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 103,
+          "bounds": [
+            103.386987,
+            103.468073
+          ]
+        }
+      ],
+      "worst_abs_error": 1,
+      "error_counts": {
+        "-1": 1,
+        "1": 1
+      },
+      "rounded_y_minus_camera": {
+        "20": -1,
+        "23": 1
+      }
+    },
+    {
+      "gains_rgb": [
+        1.083,
+        1.014,
+        1.083
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 222,
+          "bounds": [
+            221.515635,
+            221.516045
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 103,
+          "bounds": [
+            103.426512,
+            103.487579
+          ]
+        }
+      ],
+      "worst_abs_error": 1,
+      "error_counts": {
+        "-1": 1,
+        "1": 1
+      },
+      "rounded_y_minus_camera": {
+        "20": -1,
+        "23": 1
+      }
+    }
+  ],
+  "full_chart": [
+    {
+      "gains_rgb": [
+        1.07,
+        1.01,
+        1.2
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 222,
+          "bounds": [
+            221.554348,
+            221.560408
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 103,
+          "bounds": [
+            103.386987,
+            103.468073
+          ]
+        }
+      ],
+      "worst_abs_error": 1,
+      "error_counts": {
+        "-1": 13,
+        "0": 8,
+        "1": 3
+      },
+      "rounded_y_minus_camera": {
+        "1": 0,
+        "2": -1,
+        "3": -1,
+        "4": 0,
+        "5": -1,
+        "6": 0,
+        "7": -1,
+        "8": 0,
+        "9": -1,
+        "10": 1,
+        "11": -1,
+        "12": -1,
+        "13": 1,
+        "14": -1,
+        "15": 0,
+        "16": -1,
+        "17": 0,
+        "18": -1,
+        "19": -1,
+        "20": -1,
+        "21": 0,
+        "22": -1,
+        "23": 1,
+        "24": 0
+      }
+    },
+    {
+      "gains_rgb": [
+        1.083,
+        1.014,
+        1.083
+      ],
+      "witnesses": [
+        {
+          "patch": 20,
+          "camera": 223,
+          "rounded_y": 222,
+          "bounds": [
+            221.515635,
+            221.516045
+          ]
+        },
+        {
+          "patch": 23,
+          "camera": 102,
+          "rounded_y": 103,
+          "bounds": [
+            103.426512,
+            103.487579
+          ]
+        }
+      ],
+      "worst_abs_error": 1,
+      "error_counts": {
+        "-1": 13,
+        "0": 6,
+        "1": 5
+      },
+      "rounded_y_minus_camera": {
+        "1": 1,
+        "2": -1,
+        "3": -1,
+        "4": 0,
+        "5": -1,
+        "6": 0,
+        "7": 0,
+        "8": -1,
+        "9": -1,
+        "10": 1,
+        "11": -1,
+        "12": -1,
+        "13": 1,
+        "14": -1,
+        "15": 1,
+        "16": -1,
+        "17": 0,
+        "18": -1,
+        "19": -1,
+        "20": -1,
+        "21": 0,
+        "22": -1,
+        "23": 1,
+        "24": 0
+      }
+    }
+  ]
+}
