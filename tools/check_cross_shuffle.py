@@ -66,7 +66,9 @@ def predict(seed, code):
     return WORK, dice, row, seed
 
 
-def replay(elf):
+def replay(elf, *, inputs=None, observe=None):
+    """Optionally record (seed, code, raw selector, record address) on a custom sample."""
+    inputs = seeds() if inputs is None else list(inputs)
     check(sha256(elf).hexdigest() == ELF_SHA, "expected Q7 1.01 main-expanded.elf")
     import unicorn as u
     from unicorn import mips_const as reg
@@ -96,6 +98,15 @@ def replay(elf):
     for pc in (CLOCK, PRIVATE_STORAGE, CREATE, 0x8042B6F0, 0x8042B5D0):
         cpu.hook_add(u.UC_HOOK_CODE, hook, begin=pc, end=pc)
 
+    selectors = []
+    if observe is not None:
+        # At each bank's first divisibility test the original rand result is in v0.
+        def capture(uc, pc, size, data):
+            selectors.append(uc.reg_read(reg.UC_MIPS_REG_V0))
+
+        for pc in (0x80421C8C, 0x80421E08):
+            cpu.hook_add(u.UC_HOOK_CODE, capture, begin=pc, end=pc)
+
     def call(pc, *args, end=STOP):
         calls.clear()
         cpu.reg_write(reg.UC_MIPS_REG_SP, SP)
@@ -122,13 +133,17 @@ def replay(elf):
     digest = sha256()
     counts = {str(c): Counter() for c in CODES}
     orders = Counter()
-    for seed in seeds():
+    for seed in inputs:
         for code in CODES:
             expected, dice, generated, state = predict(seed, code)
             cpu.mem_write(CFG, b"\xff" * 0x60)
             cpu.mem_write(SHOT + 0x1860, bytes(32))
+            selectors.clear()
             call(CREATE, code, CFG, SHOT, 1)
             ptr, row = selected()
+            if observe is not None:
+                check(len(selectors) == 1, "one raw selector per shuffle")
+                observe(seed, code, selectors[0], ptr)
             check(ptr == expected and read(DICE, "B") == (dice,), "shuffle selection")
             check(read(STATE, "<I") == (state,), "PRNG state")
             if generated is not None:
@@ -179,8 +194,8 @@ def replay(elf):
         call(AS_SHOT, CFG, 0, end=0x8042B5D0)
         check(not calls, "disabled as-shot path")
 
-    return {"elf_sha256": ELF_SHA, "seeds_per_code": len(seeds()),
-            "shuffle_cases": len(seeds()) * len(CODES), "record_counts": counts,
+    return {"elf_sha256": ELF_SHA, "seeds_per_code": len(inputs),
+            "shuffle_cases": len(inputs) * len(CODES), "record_counts": counts,
             "generated_rgb_orders": dict(sorted(orders.items())), "shuffle_sha256": digest.hexdigest(),
             "user_slots": [4, 5, 6], "shot_code": 7, "recent_context": 8,
             "readback_cases": 8, "disabled_controls": 2,

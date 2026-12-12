@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-11-08T19:37:18+09:00",
+  "updated_at": "2026-12-12T20:12:00+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -109,7 +109,7 @@
       "hash_normalization": "UTF-8 LF bytes"
     },
     "raw_profile": {
-      "status": "E04 color tables (123 records) and five arithmetic routines verified in Unicorn against firmware and matched against 10 in-camera JPEG modes via tetrahedral 3D LUT interpolation and highlight chroma suppression.",
+      "status": "E04 color tables (123 records) and five arithmetic routines verified in Unicorn against firmware and matched against 10 in-camera JPEG modes via tetrahedral 3D LUT interpolation and highlight chroma suppression. Cross Processing shuffle branch counts calculated for all 2^31 effective seeds and checked against 23,784 original MIPS cases with a synthetic counter.",
       "evidence": [
         "final-color-report.html",
         "hdr-task-report.html",
@@ -117,11 +117,17 @@
         "analysis/color-engine-tables.json",
         "reports/color-engine-tables.html",
         "reports/q7-dcp-structure.html",
-        "reports/q7-dcp-interpolation.html"
+        "reports/q7-dcp-interpolation.html",
+        "analysis/cross-processing.json",
+        "analysis/cross-shuffle.json",
+        "analysis/cross-distribution.json",
+        "tools/check_cross_distribution.py",
+        "tests/test_cross_distribution.py"
       ],
       "gaps": [
-        "Cross Processing per-channel curves and dynamic +0x164/+0x174 gain rules across ISO sensitivities",
-        "Live Adobe Lightroom Classic rendering parity beyond DCP interpolation math"
+        "Cross Processing dynamic +0x164/+0x174 gain rules across ISO sensitivities",
+        "Live Adobe Lightroom Classic rendering parity beyond DCP interpolation math",
+        "In-camera counter distribution, persistent favorite slots and Cross Processing JPEG matching"
       ],
       "next_actions": [
         "Keep color tables and studio port synchronized via firmware-color-studio check_port.py"
