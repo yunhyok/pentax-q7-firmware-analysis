@@ -1,0 +1,77 @@
+{
+  "e04_sha256": "e7d06ec99f6e95025721b62d42f39845a2f2277991f4dfcabc3e3f930ff5bd5b",
+  "tables": [
+    {
+      "address": "0x804d9c2c",
+      "peak": 4095,
+      "last": 4095,
+      "descending_steps": 0
+    },
+    {
+      "address": "0x804d7c2c",
+      "peak": 3372,
+      "last": 3340,
+      "descending_steps": 20
+    },
+    {
+      "address": "0x804d5c2c",
+      "peak": 4095,
+      "last": 4095,
+      "descending_steps": 0
+    }
+  ],
+  "presets": [
+    {
+      "preset": 1,
+      "record": "0x804dbc64",
+      "rgb_indices": [
+        0,
+        1,
+        2
+      ],
+      "rgb_at_input_2048": [
+        3838,
+        3372,
+        3745
+      ],
+      "grid_sha256": "8b9a603fe4f96897877a6848db95de19b431264708e77f5736a3674f6396839d"
+    },
+    {
+      "preset": 2,
+      "record": "0x804dbc48",
+      "rgb_indices": [
+        2,
+        1,
+        0
+      ],
+      "rgb_at_input_2048": [
+        3745,
+        3372,
+        3838
+      ],
+      "grid_sha256": "d9e43f20e5ab0c8979a962b6f9fbcc4033a4e3dca9da179ad62f6eb6af9f9fff"
+    },
+    {
+      "preset": 3,
+      "record": "0x804dbc2c",
+      "rgb_indices": [
+        2,
+        0,
+        1
+      ],
+      "rgb_at_input_2048": [
+        3745,
+        3838,
+        3372
+      ],
+      "grid_sha256": "3bda9e46da1415eb0e04398585aacb70ab48f2abb043836ab56190b7901ca69a"
+    }
+  ],
+  "direct_cases": 12,
+  "direct_u16_matches": 147456,
+  "direct_sha256": "50c2732e577e10fabdb35a3d5038b6ec9ae99798f7596fb1d452d724c51ffdba",
+  "setup_u16_matches": 36864,
+  "grid_rgb_nodes_checked": 2187,
+  "basic_gamma_unchanged": true,
+  "scope": "Synthetic settings and identity matrices. Counter and srand stubbed. No random selection, hardware interpolation or JPEG."
+}

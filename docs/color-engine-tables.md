@@ -96,7 +96,7 @@ CalcBasicGammaCorrectionTable (4096 entries) and MakeColorReproductionLutParam (
 `ImageQualityService_SetupGammaCorrectionAndColorMatchingService` (`0x804289b8`)가 감마 표 넷과 서술자를 할당하고 다음을 부릅니다.
 
 - `GammaCorrectionService_SetupGammaCorrectionData` (`0x8041e27c`): 표 A는 위 감마 루틴의 출력(모드 6이면 리버설), 표 B·C는 Cross Processing일 때만 채웁니다. 표 D는 `CalcBasicGammaCorrectionTable`의 출력이고, 하드웨어 감마 블록(서술자 ID 10)에는 이 표 D가 들어갑니다.
-- `ColorMatchingService_MakeColorReproductionLutParam` (`0x8041c7dc`, 서술자 ID `0x13`, `0x19c0`바이트): 9 × 9 × 9개의 RGB 값을 만듭니다. 축마다 격자 아홉 개는 표 D가 처음으로 `0, 512, …, 3584, 4095`에 이르는 입력 위치입니다. 격자점마다 ① R·G·B의 크기 순서로 여섯 행렬 중 하나를 고르고 ② `행렬 × RGB >> 8` ③ Y·Cb·Cr로 바꾸고(`306 601 117 / -173 -339 512 / 512 -429 -83`, `>> 10`) ④ 행렬 출력의 G가 256 이하이면 Cb·Cr에 `arwCChromaSuppressionRatioLut[min(2 × (256 − G), 2047)] / 8192`를 곱하고(검정에서 0.875) ⑤ RGB로 되돌려(`1436`, `-352 -731`, `1815`, `>> 10`) 0…4095로 제한한 뒤 ⑥ 채널마다 표 A에서 값을 읽습니다.
+- `ColorMatchingService_MakeColorReproductionLutParam` (`0x8041c7dc`, 서술자 ID `0x13`, `0x19c0`바이트): 9 × 9 × 9개의 RGB 값을 만듭니다. 축마다 격자 아홉 개는 표 D가 처음으로 `0, 512, …, 3584, 4095`에 이르는 입력 위치입니다. 격자점마다 ① R·G·B의 크기 순서로 여섯 행렬 중 하나를 고르고 ② `행렬 × RGB >> 8` ③ Y·Cb·Cr로 바꾸고(`306 601 117 / -173 -339 512 / 512 -429 -83`, `>> 10`) ④ 행렬 출력의 G가 256 이하이면 Cb·Cr에 `arwCChromaSuppressionRatioLut[min(2 × (256 − G), 2047)] / 8192`를 곱하고(검정에서 0.875) ⑤ RGB로 되돌려(`1436`, `-352 -731`, `1815`, `>> 10`) 0…4095로 제한한 뒤 ⑥ R은 A에서, G와 B는 별도 표가 있으면 각각 B와 C에서, 없으면 A에서 값을 읽습니다.
 
 따라서 Q7은 색 행렬과 감마를 따로 적용하지 않고, 기본 감마(표 D)를 거친 값으로 이 3차원 표를 찾아 보간합니다. 격자점에서는 `감마(암부 채도 억제(행렬 × RGB))`와 같고, 격자점 사이는 회로의 보간에 따릅니다. 감마 루틴들은 색 공간 설정을 읽지 않습니다.
 
@@ -108,6 +108,34 @@ CalcBasicGammaCorrectionTable (4096 entries) and MakeColorReproductionLutParam (
 - 행렬 여섯 개 중 하나는 `4 × (G < B) + 2 × (R < B) + (R < G)`로 고릅니다. 포인터 배열은 `[0, 1, –, 2, 5, –, 4, 3]`입니다.
 
 **보간 방식은 펌웨어에 없습니다.** 표와 기본 감마를 그대로 두고 두 가지 흔한 방식으로 사진의 24패치를 계산해 카메라 JPEG과 비교하면, 삼선형 보간은 회색 여섯 개부터 L\* 3.1만큼 어긋나고 **사면체 보간**(정육면체를 회색 대각선으로 나눈 것)은 0.9입니다. 회색 축에서 삼선형은 이웃한 유채색 격자를 섞지만 사면체는 회색 격자 둘만 씁니다. 아래 표의 수치입니다.
+
+## Cross Processing의 세 프리셋
+
+Q7 1.01에서는 세 프리셋이 같은 세 표를 서로 다른 순서로 씁니다. `CreateImageId`(0x804219c8)에 프리셋 번호 1~3을 전달했습니다. `GetRgbToneTables`(0x804217a8)는 선택된 레코드의 +0x10, +0x14, +0x18에 있는 32비트 번호로 포인터 표(0x80445ad0)를 읽습니다.
+
+| 프리셋 | 레코드 | R / G / B 표 번호 | 공통 설정에서 입력 2048의 R / G / B |
+|---|---|---|---|
+| 1 | 0x804dbc64 | 0 / 1 / 2 | 3838 / 3372 / 3745 |
+| 2 | 0x804dbc48 | 2 / 1 / 0 | 3745 / 3372 / 3838 |
+| 3 | 0x804dbc2c | 2 / 0 / 1 | 3745 / 3838 / 3372 |
+
+각 표는 16비트 4,096개입니다. 0은 HighContrast, 1은 Unsaturated, 2는 Pullup입니다. **1번 표는 단조 증가하지 않습니다.** 출력 최댓값이 3372이고 마지막 값은 3340입니다. 인접한 두 값이 감소하는 곳이 20군데여서 단조 곡선으로 평활화하면 원본과 달라집니다.
+
+`SetupGammaCorrectionData`는 +0x34로 일반 감마와 리버설 감마를 구분합니다. 별도 바이트 +0x40이 0xff이면 채널별 변환을 건너뜁니다. B와 C의 첫 값에 각각 0xffff를 기록하고, +0x40이 0xff가 아닐 때 `CalcGammaCorrectionTableCrossProcess`(0x8041e19c)를 부릅니다. 이 함수는 B·C의 첫 값을 각각 검사합니다. 0xffff이면 해당 채널의 입력 전체를 원래 A에서 가져오고, 아니면 해당 채널의 기존 표를 씁니다. G와 B를 먼저 완성한 뒤에야 A를 R로 덮어씁니다. 기본 감마 D는 세 프리셋과 비활성 대조군에서 동일했습니다.
+
+**대조 방법**은 다음과 같습니다.
+
+- 선택 함수에서는 시계와 난수 시드 초기화 호출만 대체했습니다. 프리셋의 차이를 분리하려고 모드 9, 대비·키 4, +0x164와 +0x174는 0x2000으로 통일했습니다. 프리셋별 실제 촬영 기본값을 재현한 결과로 해석할 수 없습니다.
+- 각 프리셋에서 B·C의 입력 유무 네 조합을 따로 실행했습니다. 12회 × 3채널 × 4,096개 = 147,456개 값이 직접 조회한 값과 일치했습니다. 상위 설정 함수로 만든 결과 36,864개도 비활성 대조군의 A를 독립적으로 변환한 값과 같았습니다.
+- 원본 3차원 표 생성 함수에 단위행렬 여섯 개와 항등 감마 표를 넣어 각 격자점의 입력 주소를 구했습니다. 같은 함수에 프리셋별 A·B·C를 넣은 결과를 앞서 얻은 주소에서 조회한 값과 대조했습니다. 3 × 729개 격자점의 RGB가 모두 일치했습니다. 이번 검사는 표 선택과 전달을 검증하며 격자 위치 계산 자체와 회로의 보간은 별도 문제입니다.
+
+[검증 코드](../tools/check_cross_processing.py) · [실행 기록과 각 격자의 해시](../analysis/cross-processing.json)
+
+```bash
+python -m pip install unicorn==2.1.4
+python tools/decode_segments.py fwdc603p.bin --output-dir .private/q7-check
+python tools/check_cross_processing.py .private/q7-check/E04.bin --compare analysis/cross-processing.json
+```
 
 ## 3차원 표 뒤의 단계: 하이라이트 채도 억제
 
@@ -168,7 +196,7 @@ ColorChecker Classic을 Q7(펌웨어 1.01)로 찍은 DNG 한 장입니다. ISO 1
 - 색상·키를 0이 아닌 값으로 현상한 Natural이 출고값 컷만큼 맞습니다. 메이커노트 값(채도 3, 색상 3, 키 `-1 0`, 대비 4)을 ExifTool의 값 표로 읽은 결과와 계산식이 함께 확인됩니다.
 - 메이커노트 `0x007f`는 Muted에서 0(조색 끔), Bleach Bypass에서 1(Green), 조색이 없는 모드에서 65535입니다. Muted의 조색 색도 이 태그에 기록됩니다.
 - **Reversal Film은 화이트밸런스가 다릅니다.** 같은 DNG인데 이 JPEG의 `0x0201`만 `13056 8192 8192 15552`이고 나머지 열 장은 DNG와 같은 `12960 8192 8192 15968`입니다. DNG의 값으로 계산하면 회색이 R·G +4, B −1(255 기준) 어긋나고, JPEG에 기록된 값으로 계산하면 위 표처럼 맞습니다. 이유는 아래 "Custom Image별 화이트밸런스" 절에 있습니다.
-- Cross Processing(열한 번째 JPEG)은 채널별 곡선을 써서 이 계산의 범위 밖입니다.
+- Cross Processing의 프리셋 3개는 채널별 곡선과 3차원 격자까지 검증했습니다. 무작위 선택과 실기 JPEG·Lightroom 비교는 남아 있습니다.
 
 ## Custom Image별 화이트밸런스: Reversal Film은 태양광으로 계산
 
