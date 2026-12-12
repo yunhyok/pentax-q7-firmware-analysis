@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-12T21:57:25+09:00",
+  "updated_at": "2026-12-12T22:59:22+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -145,7 +145,11 @@
         "storage-readiness-report.html",
         "analysis/af-completion.json",
         "tools/check_af_completion.py",
-        "af-completion-report.html"
+        "af-completion-report.html",
+        "docs/af-exit-sites.md",
+        "analysis/af-exit-sites.json",
+        "tools/check_af_exit_sites.py",
+        "tests/test_af_exit_sites.py"
       ],
       "gaps": [
         "Full AF scan/algorithm-thread lifecycle and producers of completion telemetry",
@@ -153,7 +157,8 @@
         "Physical units, sensor feedback, timing and per-lens mechanical behavior"
       ],
       "next_actions": [
-        "Follow AF sequence exit producer and scan-loop transition conditions before proposing an AF change"
+        "Follow AF sequence exit producer and scan-loop transition conditions before proposing an AF change",
+        "원본 동일성이 확인되면 일반 스캔과 워블 스캔의 이벤트 설정 호출에서 객체·마스크·정지 분기를 대조하고, 다른 설정 호출과 구별합니다."
       ],
       "counts": {
         "new_lifecycle_cases": 17,
@@ -309,7 +314,8 @@
     "MAIN Burn original FileX opening reaches op2 before HostAck/BurnNand (281VEXevents). Separate modeled open/geometry reaches op6 at134 then modeled spare/header replies lead to first card FileX entry at156. Intended payload offset is setup provenance, not a measured FILE cursor.",
     "Native SetOsd→I43_SetParam(0x1bc)→AppOsdSetDrawBuffer writes active800eb4d8 from the registry. Distinct syntheticcontexts17/18roll correctly; missing nextslot leaves oldactive and both selector paths useit. Static initial allocation intervals0-7/32-39/64-71 do not establish actual allocation of17/18.",
     "2026-12-12 공개 기록 대조. 색공간 메뉴 48×48 축소의 Q16 계산은 sRGB 85열 중 7열에서 정확한 중심 좌표를 내림한 값보다 한 열 왼쪽을 고릅니다. 첫 글자 18열이 공개 기록과 일치했습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 G의 출력 열 12에서 선택한 원본 열과 실제 팔레트 번호 차이 확인입니다.",
-    "2026-12-12 공개 기록 대조. 기본 크기 대비 48×48 요청에서 팔레트 1·2의 픽셀 수는 s에서 76.90%·73.50%, 뒤 세 글자 R·G·B 합계에서 70.59%·76.30% 남았습니다. G의 번호별 분할 951가지를 대조하면 뒤 세 글자의 합계는 폭 비례 모델보다 1이 최소 27개 적고 2가 40개 넘게 많습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 글자별 집계와 Q16 경계 7열의 실제 번호 차이 확인입니다."
+    "2026-12-12 공개 기록 대조. 기본 크기 대비 48×48 요청에서 팔레트 1·2의 픽셀 수는 s에서 76.90%·73.50%, 뒤 세 글자 R·G·B 합계에서 70.59%·76.30% 남았습니다. G의 번호별 분할 951가지를 대조하면 뒤 세 글자의 합계는 폭 비례 모델보다 1이 최소 27개 적고 2가 40개 넘게 많습니다. 원본 재실행과 실기 확인은 하지 않았습니다. 다음은 글자별 집계와 Q16 경계 7열의 실제 번호 차이 확인입니다.",
+    "2026-12-12 공개 기록 대조. AF 함수 42개의 직접 호출 765건에서 이벤트 설정 호출 여덟 곳을 찾았습니다. AF 작업 스레드에서 직접 호출로 연결된 네 곳 중 두 곳은 일반·워블 스캔의 CAFDataServer_AFStop 호출과 각각 12·16바이트 떨어져 있습니다. 기존 시험에서는 EventFlag_Set으로 0x10을 설정하고 0x08을 기다렸습니다. 주소 순서로는 종료 신호 발신자를 확정할 수 없습니다. 원본 재실행과 실기 확인은 하지 않았습니다."
   ],
   "validation": [
     {

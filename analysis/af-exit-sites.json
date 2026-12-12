@@ -1,0 +1,98 @@
+{
+  "scope": "Q7 1.01 공개 기록 네 건의 정적 호출 관계. 주소 순서만 비교했으며 종료 이벤트 발신자는 미확정.",
+  "af_rows": {
+    "deep-evidence": 29,
+    "portability-evidence": 13,
+    "lens-foundation": 11,
+    "af-completion": 5
+  },
+  "distinct_functions": 42,
+  "direct_calls": 765,
+  "indirect_transfers": 17,
+  "thread_functions_by_depth": {
+    "0": 1,
+    "1": 1,
+    "2": 19,
+    "3": 3,
+    "4": 5,
+    "5": 1
+  },
+  "unlisted_af_targets_from_thread": 9,
+  "set_sites": [
+    {
+      "function": "StopAF",
+      "set_site": "0x80378670",
+      "thread_call_sites": [
+        "0x80411528",
+        "0x80384084"
+      ]
+    },
+    {
+      "function": "WaitAFComplete",
+      "set_site": "0x80378860",
+      "thread_call_sites": null
+    },
+    {
+      "function": "FocusMakeAreaContrastDataForHardAf",
+      "set_site": "0x8037a448",
+      "thread_call_sites": null
+    },
+    {
+      "function": "FocusMakeAreaContrastDataForHardAf",
+      "set_site": "0x8037a6c8",
+      "thread_call_sites": null
+    },
+    {
+      "function": "CAFSequenceStart",
+      "set_site": "0x8037e1d8",
+      "thread_call_sites": null
+    },
+    {
+      "function": "WobbAfMain_Thread",
+      "set_site": "0x80381e64",
+      "thread_call_sites": [
+        "0x80411528",
+        "0x8038492c"
+      ],
+      "previous_data_stop": "0x80381e54",
+      "gap_bytes": 16
+    },
+    {
+      "function": "AfMain_Thread_sub",
+      "set_site": "0x8038407c",
+      "thread_call_sites": [
+        "0x80411528"
+      ],
+      "next_stop_af": "0x80384084"
+    },
+    {
+      "function": "AfMain_Thread_sub",
+      "set_site": "0x8038433c",
+      "thread_call_sites": [
+        "0x80411528"
+      ],
+      "previous_data_stop": "0x80384330",
+      "gap_bytes": 12
+    }
+  ],
+  "prior_modeled_events": {
+    "notify-active-sleeping": {
+      "caller": "StopAF",
+      "wait_site": "0x80378648",
+      "set_site": "0x80378670",
+      "set_then_wait_masks": [
+        "0x10",
+        "0x08"
+      ]
+    },
+    "separate-exit-wait": {
+      "caller": "WaitAFComplete",
+      "wait_site": "0x80378840",
+      "set_site": "0x80378860",
+      "set_then_wait_masks": [
+        "0x10",
+        "0x08"
+      ]
+    }
+  }
+}
