@@ -1,0 +1,215 @@
+{
+  "scope": "Q7 1.01, one public DNG chart, three sRGB settings, v=512. Rounded RGB L1 vs published camera JPEG medians. No image, native or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "patches_per_mode": 24,
+  "input_half_step": 5e-05,
+  "camera_absolute_error_by_mode": {
+    "bright": {
+      "000-111": 169,
+      "100-011": 333,
+      "010-101": 518,
+      "001-110": 385,
+      "trilinear": 342
+    },
+    "portrait": {
+      "000-111": 176,
+      "100-011": 377,
+      "010-101": 530,
+      "001-110": 395,
+      "trilinear": 356
+    },
+    "vibrant": {
+      "000-111": 176,
+      "100-011": 426,
+      "010-101": 593,
+      "001-110": 439,
+      "trilinear": 410
+    }
+  },
+  "totals": {
+    "000-111": {
+      "absolute_error": 521,
+      "lower_bound": 501,
+      "upper_bound": 537,
+      "matches_offline_rgb": 69
+    },
+    "100-011": {
+      "absolute_error": 1136,
+      "lower_bound": 1115,
+      "upper_bound": 1152,
+      "matches_offline_rgb": 2
+    },
+    "010-101": {
+      "absolute_error": 1641,
+      "lower_bound": 1624,
+      "upper_bound": 1655,
+      "matches_offline_rgb": 0
+    },
+    "001-110": {
+      "absolute_error": 1219,
+      "lower_bound": 1204,
+      "upper_bound": 1237,
+      "matches_offline_rgb": 0
+    },
+    "trilinear": {
+      "absolute_error": 1108,
+      "lower_bound": 1088,
+      "upper_bound": 1127,
+      "matches_offline_rgb": 2
+    }
+  },
+  "center_mismatches_vs_offline_000_111": [
+    {
+      "mode": "bright",
+      "patch": 1,
+      "center": [
+        143,
+        96,
+        76
+      ],
+      "model": [
+        143,
+        97,
+        76
+      ]
+    },
+    {
+      "mode": "vibrant",
+      "patch": 6,
+      "center": [
+        98,
+        217,
+        214
+      ],
+      "model": [
+        97,
+        217,
+        214
+      ]
+    },
+    {
+      "mode": "vibrant",
+      "patch": 10,
+      "center": [
+        129,
+        36,
+        134
+      ],
+      "model": [
+        129,
+        37,
+        134
+      ]
+    }
+  ],
+  "example_changes_1e_minus_5": {
+    "1": [
+      0,
+      2,
+      0
+    ],
+    "6": [
+      -3,
+      0,
+      0
+    ],
+    "10": [
+      0,
+      1,
+      0
+    ]
+  },
+  "example_matches_offline_000_111": 72,
+  "other_diagonal_strictly_closer_at_center": [
+    {
+      "mode": "vibrant",
+      "patch": 11,
+      "camera": [
+        191,
+        227,
+        113
+      ],
+      "rgb_and_error": {
+        "000-111": [
+          [
+            187,
+            226,
+            107
+          ],
+          11
+        ],
+        "100-011": [
+          [
+            179,
+            225,
+            107
+          ],
+          20
+        ],
+        "010-101": [
+          [
+            179,
+            225,
+            113
+          ],
+          14
+        ],
+        "001-110": [
+          [
+            187,
+            225,
+            115
+          ],
+          8
+        ]
+      }
+    },
+    {
+      "mode": "vibrant",
+      "patch": 14,
+      "camera": [
+        76,
+        192,
+        117
+      ],
+      "rgb_and_error": {
+        "000-111": [
+          [
+            74,
+            189,
+            114
+          ],
+          8
+        ],
+        "100-011": [
+          [
+            75,
+            189,
+            114
+          ],
+          7
+        ],
+        "010-101": [
+          [
+            75,
+            187,
+            113
+          ],
+          10
+        ],
+        "001-110": [
+          [
+            74,
+            187,
+            113
+          ],
+          11
+        ]
+      }
+    }
+  ]
+}
