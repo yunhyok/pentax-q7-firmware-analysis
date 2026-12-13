@@ -276,7 +276,7 @@ Custom Image 열한 개 가운데 Reversal(6번)만 `cntWhiteBalanceReversal`을
 
 **적용.** `SetupWhiteBalanceUnit` (`0x8040dfcc`)이 사용자가 고른 화이트밸런스 모드를 `+0x54`에, 기록의 세 값을 `+0x50`·`+0x58`·`+0x5c`에 옮깁니다. `CWhiteBalanceService_vCalclation` (`0x804103b8`, 촬영·RAW 현상·라이브뷰가 모두 부름)은 모드를 읽어 **모드가 0(Auto)이고 InnerModeLimitation이 0이면 InnerMode로 바꿉니다.** 그다음 CTE와 자동 결과를 계산하고 분기표(`0x804a35f4`)로 갑니다: 0과 12…14는 자동 결과, 1…8과 15는 `CWhiteBalanceAlgorithm_bGainCalclationPreset`, 9…11은 수동, 16은 CTE, 17은 저장된 값입니다. 따라서 Reversal Film에서 Auto를 고르면 1번 모드로 계산됩니다. 프리셋이나 수동을 고르면 Reversal Film이 바꾸는 것은 없습니다.
 
-**1번 모드는 태양광입니다.** `bGainCalclationPreset` (`0x803764a8`)은 모드를 프리셋 값(16비트 넷: R, G, G, B)과 광원 분류에 대응시킵니다. 프리셋 값을 `0x803a1bd8`의 값(`420 256 256 146`, 루틴의 기준값이기도 함)으로 나누면, Q7 DNG의 메이커노트에 있는 프리셋 이득을 그 태양광 이득으로 나눈 값과 프리셋 아홉 개 모두 소수 넷째 자리까지 같습니다.
+**1번 모드는 태양광입니다.** `bGainCalclationPreset` (`0x803764a8`)은 모드를 프리셋 값(16비트 넷: R, G, G, B)과 광원 분류에 대응시킵니다. 세 번째 열은 프리셋 값을 태양광 기준값(`0x803a1bd8`, `420 256 256 146`)으로 나눈 값입니다. 네 번째 열은 Q7 DNG 메이커노트의 프리셋 이득을 태양광 이득으로 나눈 값입니다. 소수 넷째 자리까지 반올림하면 R·B 비율 18개 중 13개가 같고 나머지 5개는 DNG 쪽이 0.0001 큽니다. [채널별 정수 계수를 곱하고 256으로 나눈 몫](wb-presets.md)으로 DNG 프리셋 이득 18개를 모두 재현할 수 있습니다.
 
 | 모드 | 프리셋 값 | R·B (태양광 대비) | DNG의 프리셋 (태양광 대비) |
 |---:|---|---|---|

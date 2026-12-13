@@ -1,0 +1,118 @@
+{
+  "scope": "Q7 1.01 공개 프리셋과 DNG 전사값의 정수 모델. 실기·원본 실행 없음.",
+  "note_rows_sha256": "171435b3cc52e2ac845495f6e49044b86709cf5e46ce3ad0acd668bff4e7ecf1",
+  "mode_r_b_sha256": "87a70e24af09e2e8809f636d0924ab0919d9192031f6df8d98c371d6e5fbbf6a",
+  "matched_channels": 18,
+  "denominator": 256,
+  "channels": {
+    "R": {
+      "daylight_candidates": [
+        8755
+      ],
+      "coefficient": 8755,
+      "different_ratio_modes": [
+        7
+      ],
+      "nearest_mismatch_modes": [
+        1,
+        2,
+        5,
+        8,
+        15
+      ],
+      "max_remainder": 232,
+      "max_remainder_modes": [
+        15
+      ],
+      "offset_inclusive": [
+        0,
+        23
+      ]
+    },
+    "B": {
+      "daylight_candidates": [
+        26828,
+        26829
+      ],
+      "coefficient": 26829,
+      "different_ratio_modes": [
+        3,
+        5,
+        7,
+        15
+      ],
+      "nearest_mismatch_modes": [
+        1,
+        5,
+        6,
+        8
+      ],
+      "max_remainder": 234,
+      "max_remainder_modes": [
+        1
+      ],
+      "offset_inclusive": [
+        0,
+        21
+      ]
+    }
+  },
+  "shared_offset_inclusive": [
+    0,
+    21
+  ],
+  "synthetic_shared_offset_tests": {
+    "fixed_input_pairs": [
+      [
+        261,
+        246
+      ],
+      [
+        271,
+        236
+      ],
+      [
+        281,
+        226
+      ],
+      [
+        291,
+        216
+      ],
+      [
+        301,
+        206
+      ],
+      [
+        311,
+        196
+      ],
+      [
+        321,
+        186
+      ],
+      [
+        331,
+        176
+      ],
+      [
+        341,
+        166
+      ],
+      [
+        351,
+        156
+      ],
+      [
+        361,
+        146
+      ]
+    ],
+    "fixed_distinct_outputs": 22,
+    "adaptive_first_thresholds": [
+      8,
+      15
+    ],
+    "adaptive_worst_case_pairs": 3
+  }
+}
