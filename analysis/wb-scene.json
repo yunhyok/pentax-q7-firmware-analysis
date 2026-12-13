@@ -1,0 +1,308 @@
+{
+  "scope": "Q7 1.01 태양광 공개 기록과 합성 통계의 정수 모델. 원본 실행·실기 측정 없음.",
+  "input_sha256_lf": {
+    "wb-jpeg": "b435d1d6dbd0ead94f5052c4ad24d92bbb5eebf76399ecda5badd0a0a8a83e42",
+    "deep-evidence": "40be3bc856df72900c5b78dab896915a011b92348a7d6abfb96d392cfcdcf3a5"
+  },
+  "static_sites": [
+    [
+      "0x8041054c",
+      "call",
+      "bGainCalclationPreset",
+      "0x803764a8"
+    ],
+    [
+      "0x8041057c",
+      "jump",
+      "FineTune",
+      "0x80375dd8"
+    ]
+  ],
+  "matrix": [
+    [
+      256,
+      -268,
+      268
+    ],
+    [
+      256,
+      77,
+      -196
+    ],
+    [
+      256,
+      305,
+      305
+    ]
+  ],
+  "observed_RB": [
+    13056,
+    15552
+  ],
+  "coefficients_RB": [
+    8755,
+    26829
+  ],
+  "d_inclusive": [
+    0,
+    21
+  ],
+  "excluded_512_without_final_step_numerator_B_d0_B_d21": [
+    [
+      296,
+      15510,
+      15510
+    ],
+    [
+      297,
+      15562,
+      15562
+    ]
+  ],
+  "search": {
+    "first_max": 162,
+    "after_blue": 467432,
+    "after_red_and_positive": 7149,
+    "any_match_d0": 16,
+    "distinct_and_stable": 1,
+    "inputs": [
+      [
+        162,
+        75,
+        26
+      ]
+    ]
+  },
+  "probe_rgb": [
+    28340,
+    42151,
+    72277
+  ],
+  "probe_rgb_div256": [
+    110,
+    164,
+    282
+  ],
+  "parameters": [
+    "matrix_divisor",
+    "ratio_denominator_or_zero",
+    "final_step",
+    "add"
+  ],
+  "models": [
+    {
+      "parameters": [
+        1,
+        0,
+        32,
+        0
+      ],
+      "matching_input": [
+        141,
+        66,
+        23
+      ],
+      "probe_RB": [
+        12992,
+        15616
+      ],
+      "double_RB": [
+        12992,
+        15616
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        32,
+        16
+      ],
+      "matching_input": [
+        92,
+        43,
+        15
+      ],
+      "probe_RB": [
+        13024,
+        15648
+      ],
+      "double_RB": [
+        13024,
+        15648
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        0,
+        1,
+        0
+      ],
+      "matching_input": [
+        1953,
+        914,
+        319
+      ],
+      "probe_RB": [
+        13021,
+        15646
+      ],
+      "double_RB": [
+        13021,
+        15646
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        512,
+        32,
+        0
+      ],
+      "matching_input": [
+        105,
+        49,
+        17
+      ],
+      "probe_RB": [
+        12992,
+        15584
+      ],
+      "double_RB": [
+        12992,
+        15584
+      ]
+    },
+    {
+      "parameters": [
+        1,
+        512,
+        32,
+        16
+      ],
+      "matching_input": [
+        105,
+        49,
+        17
+      ],
+      "probe_RB": [
+        13024,
+        15616
+      ],
+      "double_RB": [
+        13024,
+        15616
+      ]
+    },
+    {
+      "parameters": [
+        256,
+        0,
+        32,
+        0
+      ],
+      "matching_input": [
+        93,
+        43,
+        15
+      ],
+      "probe_RB": [
+        13024,
+        15584
+      ],
+      "double_RB": [
+        13024,
+        15648
+      ]
+    },
+    {
+      "parameters": [
+        256,
+        0,
+        32,
+        16
+      ],
+      "matching_input": [
+        90,
+        42,
+        15
+      ],
+      "probe_RB": [
+        13056,
+        15616
+      ],
+      "double_RB": [
+        13024,
+        15648
+      ]
+    },
+    {
+      "parameters": [
+        256,
+        0,
+        1,
+        0
+      ],
+      "matching_input": [
+        1770,
+        828,
+        289
+      ],
+      "probe_RB": [
+        13052,
+        15602
+      ],
+      "double_RB": [
+        13033,
+        15650
+      ]
+    },
+    {
+      "parameters": [
+        256,
+        512,
+        32,
+        0
+      ],
+      "matching_input": [
+        99,
+        46,
+        16
+      ],
+      "probe_RB": [
+        13024,
+        15552
+      ],
+      "double_RB": [
+        13024,
+        15584
+      ]
+    },
+    {
+      "parameters": [
+        256,
+        512,
+        32,
+        16
+      ],
+      "matching_input": [
+        93,
+        43,
+        15
+      ],
+      "probe_RB": [
+        13056,
+        15552
+      ],
+      "double_RB": [
+        13024,
+        15616
+      ]
+    }
+  ],
+  "distinct_pairs": {
+    "probe_RB": 10,
+    "double_RB": 7
+  }
+}
