@@ -1,0 +1,124 @@
+{
+  "scope": "Q7 1.01 공개 표와 0x021d 전사값 대조. 태그 용도와 실제 저장 순서는 미확인.",
+  "tables_sha256_lf": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+  "transcribed_values_sha256": "75082ec0aa77d196a52620a40dcaeb466d5a2c8bb26fee913b5b6699d8a4ae1e",
+  "unit": 256,
+  "mode_index_cases": 99,
+  "distinct_primary": 90,
+  "alternate_order_changed_cases": 7,
+  "distinct_union": 95,
+  "layouts": {
+    "RGB": {
+      "landscape_default_error": 151,
+      "best_single_error": 64,
+      "best_primary_mode_index": [
+        [
+          2,
+          3
+        ]
+      ],
+      "best_alternate_error": 64,
+      "convex": {
+        "max_error_optimum": "3747576876/190435655",
+        "components_mode_index_weight": [
+          [
+            4,
+            4,
+            389477857
+          ],
+          [
+            4,
+            8,
+            111340985
+          ],
+          [
+            5,
+            4,
+            130341822
+          ],
+          [
+            10,
+            4,
+            102499646
+          ],
+          [
+            10,
+            8,
+            28082310
+          ]
+        ],
+        "weight_sum": 761742620,
+        "linear_form_by_index": {
+          "0": 150069207,
+          "2": -28493162,
+          "4": -122518345,
+          "6": -175625460,
+          "7": 94600791
+        },
+        "target_score": 4794108913,
+        "candidate_max_score": -6448621715,
+        "sum_abs_coefficients": 571306965
+      }
+    },
+    "BGR": {
+      "landscape_default_error": 84,
+      "best_single_error": 18,
+      "best_primary_mode_index": [
+        [
+          5,
+          8
+        ]
+      ],
+      "best_alternate_error": 19,
+      "convex": {
+        "max_error_optimum": "1971619007/366308420",
+        "components_mode_index_weight": [
+          [
+            2,
+            8,
+            125269068
+          ],
+          [
+            5,
+            8,
+            136073657
+          ],
+          [
+            7,
+            8,
+            38473897
+          ],
+          [
+            10,
+            1,
+            23078263
+          ],
+          [
+            10,
+            7,
+            43413535
+          ]
+        ],
+        "weight_sum": 366308420,
+        "linear_form_by_index": {
+          "2": -113194695,
+          "3": -60134035,
+          "5": 71690662,
+          "6": -109820517,
+          "7": 11468511
+        },
+        "target_score": 7036548479,
+        "candidate_max_score": 5064929472,
+        "sum_abs_coefficients": 366308420
+      }
+    }
+  },
+  "other_orders": {
+    "count": 34,
+    "max_error_lower_bound": "26"
+  },
+  "transposed": {
+    "count": 36,
+    "max_error_lower_bound": "46"
+  }
+}

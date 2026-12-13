@@ -2,7 +2,7 @@
   "model": "Pentax Q7",
   "firmware_version": "1.01",
   "baseline_commit": "e9b7d41fee81b9aa61b001971893f084c73694f3",
-  "updated_at": "2026-12-13T11:06:09+09:00",
+  "updated_at": "2026-12-13T12:03:42+09:00",
   "goals": {
     "rebuild": {
       "status": "MAIN upper23fixtures plus two separately initialized native Burn prefixes: original FileX open stops before NAND op2; modeled open/geometry proceeds through installed-header op6/op4 models to first card FileX read entry. E01 terminal remains separately validated. No actual storage or update acceptance.",
@@ -142,19 +142,25 @@
         "docs/monochrome-gain.md",
         "analysis/monochrome-gain.json",
         "tools/check_monochrome_gain.py",
-        "tests/test_monochrome_gain.py"
+        "tests/test_monochrome_gain.py",
+        "docs/makernote-021d.md",
+        "analysis/makernote-021d.json",
+        "tools/check_makernote_021d.py",
+        "tests/test_makernote_021d.py"
       ],
       "gaps": [
         "Cross Processing dynamic +0x164/+0x174 gain rules across ISO sensitivities",
         "Live Adobe Lightroom Classic rendering parity beyond DCP interpolation math",
-        "In-camera counter distribution, persistent favorite slots and Cross Processing JPEG matching"
+        "In-camera counter distribution, persistent favorite slots and Cross Processing JPEG matching",
+        "Q7 1.01 DNG 메이커노트 0x021d의 출처와 저장 순서, 촬영 설정별 변화"
       ],
       "next_actions": [
         "Keep color tables and studio port synchronized via firmware-color-studio check_port.py",
         "동일성을 확인한 Q7 원본에서 Natural 격자 입력 (1060, 179, 2876)의 음수 처리와 무채색 두 점의 색차를 대조합니다.",
         "동일성이 확인된 Q7 원본에서 모노톤 필터 0·6·7번의 행 합 보정, 0·8번 격자 반례, 5번 패치에 쓰인 네 꼭짓점과 FC1 색차 설정을 대조합니다. 일반 촬영·RAW 현상에서 JPEG 압축 전에 색차를 고정하는 분기가 있는지 확인합니다.",
         "같은 촬영본의 개별 표본에서 모노톤 6·12번을 픽셀별로 변환한 뒤 중앙값 순서를 비교합니다. 동일성이 확인된 원본에서는 RAW 현상 시 기본 감마 앞의 채널별 이득과 격자 뒤 Y 변환 설정을 대조합니다.",
-        "같은 촬영본의 모노톤 20·23번에서 각 표본을 변환한 뒤에도 두 회색을 동시에 맞추기 어려운지 확인합니다. 동일성이 확인된 원본에서 RAW 현상 시 채널별 이득과 기본 감마가 함께 바뀌는지 대조합니다."
+        "같은 촬영본의 모노톤 20·23번에서 각 표본을 변환한 뒤에도 두 회색을 동시에 맞추기 어려운지 확인합니다. 동일성이 확인된 원본에서 RAW 현상 시 채널별 이득과 기본 감마가 함께 바뀌는지 대조합니다.",
+        "동일성이 확인된 Q7 원본에서 0x021c와 0x021d를 기록하는 부분을 찾아 값의 출처와 순서를 확인합니다. 다른 Q7 1.01 DNG 기록에서 촬영 모드나 화이트밸런스가 달라질 때 0x021d가 함께 바뀌는지 대조합니다."
       ]
     },
     "autofocus": {
@@ -386,7 +392,8 @@
     "2026-12-13 촬영·렌즈 공개 기록 대조. 렌즈 작업자는 셔터 열기·닫기 함수를 각각 한 곳에서 직접 부릅니다. 일반 VD 동기화 통신에 닫기 호출이 한 곳 더 있고 AF용 VD 통신에는 두 호출이 없습니다. 일반 VD 함수의 두 분기는 레지스터 18과 19의 값이 같으면 0x80115d7c, 다르면 0x80115ed4로 갑니다. 그 사이의 닫기 호출 0x80115e24까지 이어지는 조건과 메시지 번호는 미확인입니다. 공개 자료 여섯 건에서 16개 함수의 전송 58건을 대조하고 테스트 7건을 통과했습니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-13 AF 최대 속도 공개 모델 대조. 캐시 상태가 0이 아닐 때 입력 65,536개 모두에서 변환 결과는 입력에 5를 곱하고 12로 나눈 몫과 같습니다. 첫 곱셈을 240으로 나누는 연산으로 바꾸면 353개에서 결과가 1씩 작아집니다. 첫 반례는 입력 252에서 105와 104입니다. 기존 시험 일곱 건에서는 두 식이 구별되지 않습니다. 정수 연산으로 반올림을 재현해 공개 계산식과 대조했고 테스트 7건을 통과했습니다. 원본의 전체 연산 순서와 반올림은 재검증하지 못했습니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
     "2026-12-13 AF 초점 위치 공개 시험과 유리수 모델 대조. 기존 다섯 곡선에서 세 점을 고르는 151가지 모두 전체 표본과 같은 정수 꼭짓점이 나왔습니다. 기존 두 번째 곡선의 각 대비를 최대 2만큼 바꾸고 중앙까지 증가한 뒤 감소하는 100 이하의 정수 입력 1,650개를 비교했습니다. 다섯 점·세 점 계산과 소수부 버림·내림·최근접 변환(동률은 짝수)을 조합한 여섯 방식을 구별하는 입력은 225쌍이며 이 중 15쌍은 좌우 반전 관계입니다. 검사 8건을 통과했습니다. 새 입력의 반환값은 예측이며 원본 재실행과 실기 확인은 하지 않았습니다.",
-    "2026-12-13 AF 추정기 호출부의 공개 기록 대조. CalcFocus는 호출 직전 t1을 표본 수로 전달하고 WobbCalcFocus는 30번 레지스터 값에 28바이트를 더한 주소에서 위치 배열 포인터를 읽습니다. 함수 390개의 직접 호출 2,763곳과 직접 점프 76곳에서 WobbCalcFocus로 들어가는 곳은 찾지 못했습니다. 두 호출자의 최장 공통 호출 묶음은 다섯 개씩 두 종류이며 한 종류는 워블 작업 함수에도 세 번 나옵니다. 일반 AF의 비교 분기 목적지를 확인했지만 비교값 보존과 실제 표본 선택·보정은 미확인입니다. 검사 7건을 통과했습니다. 원본 재실행과 실기 확인은 하지 않았습니다."
+    "2026-12-13 AF 추정기 호출부의 공개 기록 대조. CalcFocus는 호출 직전 t1을 표본 수로 전달하고 WobbCalcFocus는 30번 레지스터 값에 28바이트를 더한 주소에서 위치 배열 포인터를 읽습니다. 함수 390개의 직접 호출 2,763곳과 직접 점프 76곳에서 WobbCalcFocus로 들어가는 곳은 찾지 못했습니다. 두 호출자의 최장 공통 호출 묶음은 다섯 개씩 두 종류이며 한 종류는 워블 작업 함수에도 세 번 나옵니다. 일반 AF의 비교 분기 목적지를 확인했지만 비교값 보존과 실제 표본 선택·보정은 미확인입니다. 검사 7건을 통과했습니다. 원본 재실행과 실기 확인은 하지 않았습니다.",
+    "2026-12-13 DNG 메이커노트 0x021d의 공개 전사값과 3차원 색 표용 행렬 대조. 99개 설정에서 얻은 행렬 90종에 곱셈 순서를 바꾼 대조군까지 포함하면 95종입니다. 계수 256을 1배로 보면 기록 순서에서 최대 절대 오차의 최솟값은 단일 행렬 64, 가중평균 약 19.6790입니다. 전치와 행·열 재배열 72가지를 통틀어서는 행과 열을 모두 역순으로 읽을 때 각각 18과 약 5.3824까지 줄지만 일치하지 않습니다. 태그 용도와 저장 방식은 미확인입니다. 검사 7건을 통과했습니다. 원본 재실행과 실기 확인은 하지 않았습니다."
   ],
   "validation": [
     {
