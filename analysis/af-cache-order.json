@@ -1,0 +1,133 @@
+{
+  "scope": "Q7 1.01 공개 기록 대조 및 합성 입력 모델. 연속 통신, 원본 실행, 실기 관측은 미확인.",
+  "input_sha256_lf": {
+    "lens-readiness": "9516435e4609576717f714d99e8ceeddc97b23fecd57914d680cfcf849025966",
+    "lens-foundation": "f8aa128169d5c571c6c5a59a558f25e4c6e1867b12276f68551e456d658a3b72",
+    "af-completion": "0f3ea72ba242a88b09a0ea934b3991e12f2a6051fc551355aac5a9ba5ac59534"
+  },
+  "beq_taken_targets": {
+    "0x8042e600": "0x8042e69c",
+    "0x8042e6a0": "0x8042e70c",
+    "0x8042e6b0": "0x8042e6cc"
+  },
+  "published_polls_matching_both_start_rules": {
+    "foundation_cases": 9,
+    "foundation_polls": 23,
+    "command_cases": 12,
+    "command_cases_with_polls": 8,
+    "command_polls": 29,
+    "motion_by_state": {
+      "1": [
+        0,
+        1,
+        2
+      ],
+      "2": [
+        0,
+        2,
+        128
+      ]
+    }
+  },
+  "independent_snapshots": {
+    "S": {
+      "case": "single-failed-reply",
+      "motion": 0,
+      "vd_validity": 1
+    },
+    "V": {
+      "case": "vd-sync-failed-reply",
+      "motion": 2,
+      "vd_validity": 1
+    },
+    "P": {
+      "case": "vd-sync-failed-prefix",
+      "motion": 3,
+      "vd_validity": 1
+    },
+    "R": {
+      "case": "primary-refresh-failed",
+      "motion": 2,
+      "vd_validity": 0
+    }
+  },
+  "model": "상태 1, 횟수 0에서 시작. 시작 대기 생략과 중간 명령 없음. 계획된 입력열에서 첫 완료 뒤에는 콜백 계산을 멈춤.",
+  "first_completion_counts": {
+    "SV": {
+      "7": {
+        "by_first_completion": {
+          "none": 128
+        },
+        "same_first_zero_counts_last": 44,
+        "ambiguous_groups": {}
+      },
+      "8": {
+        "by_first_completion": {
+          "8": 128,
+          "none": 128
+        },
+        "same_first_zero_counts_last": 58,
+        "ambiguous_groups": {}
+      },
+      "9": {
+        "by_first_completion": {
+          "8": 256,
+          "9": 128,
+          "none": 128
+        },
+        "same_first_zero_counts_last": 74,
+        "ambiguous_groups": {
+          "8/9": 21,
+          "8/none": 21
+        }
+      }
+    },
+    "SVPR": {
+      "7": {
+        "by_first_completion": {
+          "none": 16384
+        },
+        "same_first_zero_counts_last": 1176,
+        "ambiguous_groups": {}
+      },
+      "8": {
+        "by_first_completion": {
+          "8": 16384,
+          "none": 49152
+        },
+        "same_first_zero_counts_last": 1992,
+        "ambiguous_groups": {}
+      },
+      "9": {
+        "by_first_completion": {
+          "8": 65536,
+          "9": 49152,
+          "none": 147456
+        },
+        "same_first_zero_counts_last": 3180,
+        "ambiguous_groups": {
+          "8/9": 378,
+          "8/none": 1134
+        }
+      }
+    }
+  },
+  "examples": {
+    "SVVVVVSVV": {
+      "first_completion": null,
+      "odd_start_control": null
+    },
+    "SVVVVVVSV": {
+      "first_completion": 8,
+      "odd_start_control": 8
+    },
+    "PS": {
+      "first_completion": null,
+      "odd_start_control": 2
+    },
+    "VS": {
+      "first_completion": null,
+      "odd_start_control": null
+    }
+  }
+}
