@@ -31,9 +31,15 @@
 
 <main class="home" id="main">
 
+<section class="band wrap" id="review-20261213">
+<h2>2026년 12월 13일 연구 결산</h2>
+<p>ELF 12개의 참조 범위와 압축 블록 448개를 대조했습니다. 화이트밸런스 계산 후보를 구별할 합성 입력은 찾았지만 실제 장면 통계와 연산 순서는 확정하지 못했습니다.</p>
+<p><a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/review-20261213.md">전체 구성표와 검증 결과, 미해결 과제 보기 →</a> · 한국시간 12월 14일 00시 신규 해석 종료</p>
+</section>
+
 <section class="band wrap" id="goals">
 <h2>이 연구가 답하려는 네 가지 질문</h2>
-<p class="sub">세 기종(K-3 Mark III, K-3 II, Q7)을 같은 질문으로 조사하고 있습니다. 아래는 Q7에서 지금까지 온 지점입니다. 세 기종을 나란히 비교한 표는 <a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/research-program.html">세 기종 연구 본부</a>에 있습니다.</p>
+<p class="sub">세 기종(K-3 Mark III, K-3 II, Q7)을 같은 질문으로 조사했습니다. 아래는 Q7에서 마감 시점에 확인한 내용입니다. 세 기종을 나란히 비교한 표는 <a href="https://yunhyok.github.io/pentax-k3iii-firmware-analysis/analysis/research-program.html">세 기종 연구 본부</a>에 있습니다.</p>
 <ul class="cards wide">
 <li class="card goal">
 <span class="tag">목표 1</span>
@@ -50,7 +56,7 @@
 <p class="state">색 엔진 표·실물 JPEG·Lightroom Classic 실측 검증</p>
 <dl>
 <dt>알아낸 것</dt><dd>펌웨어 1.01에서 Custom Image 색 표 123건과 다섯 계산 루틴(9×9×9 3차원 색 재현 표 포함)을 추출해 에뮬레이터로 전수 검증했습니다. 실물 ColorChecker DNG를 카메라에서 직접 현상한 10종 JPEG과 비교하면 오프라인 계산은 24패치 평균 색차 ΔE76 <strong>0.97~1.43</strong>으로 맞고, 실제 Adobe Lightroom Classic 16.0.1 출력도 ΔE00 <strong>1.13~3.77</strong>(조색 Bleach Bypass DCP+XMP 1.96)으로 Adobe Standard(<strong>3.80~18.20</strong>)보다 전 모드에서 카메라 색에 훨씬 가깝습니다(ΔE는 작을수록 카메라 JPEG에 가까우며 1 안팎이면 눈으로 구별하기 어려운 수준). HDR 경로의 레지스터 전달 조건도 함께 추적했습니다.</dd>
-<dt>아직 모르는 것</dt><dd>Cross Processing 채널별 곡선 규칙과 고감도 동적 이득 변화. Lightroom 측정은 한 대·한 장면(주광, ISO 100, sRGB)에 한정됩니다.</dd>
+<dt>아직 모르는 것</dt><dd>Cross Processing의 실제 촬영 시 선택 분포와 고감도 동적 이득 변화. Lightroom 측정은 한 대·한 장면(주광, ISO 100, sRGB)에 한정됩니다.</dd>
 </dl>
 </li>
 <li class="card goal">
