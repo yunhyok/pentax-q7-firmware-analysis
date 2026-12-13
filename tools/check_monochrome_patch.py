@@ -79,6 +79,7 @@ def render(sample):
 
 class Monochrome:
     def __init__(self):
+        self.axis = grid.AXIS
         t = grid.read_public("color-engine-tables.json")
         self.basic = basic_gamma(t)
         self.gamma = grid.neutral_gamma(t)
@@ -95,7 +96,7 @@ class Monochrome:
             row = [x + delta * (i == common) for i, x in enumerate(row)]
             delta = 0
         vertices, weights = tetrahedron([position(self.basic, x) for x in pixel])
-        nodes = [grid.stages(tuple(grid.AXIS[i] for i in v), row, delta, self.lut, self.gamma)[2]
+        nodes = [grid.stages(tuple(self.axis[i] for i in v), row, delta, self.lut, self.gamma)[2]
                  for v in vertices]
         rgb = [sum(w * value for w, value in zip(weights, channel)) for channel in zip(*nodes)]
         y, cb, cr = [sum(a * b for a, b in zip(rgb, self.yc[i:i+3])) * F(255, 4095 * 256)

@@ -96,7 +96,7 @@ CalcBasicGammaCorrectionTable (4096 entries) and MakeColorReproductionLutParam (
 `ImageQualityService_SetupGammaCorrectionAndColorMatchingService` (`0x804289b8`)가 감마 표 넷과 서술자를 할당하고 다음을 부릅니다.
 
 - `GammaCorrectionService_SetupGammaCorrectionData` (`0x8041e27c`): 표 A는 위 감마 루틴의 출력(모드 6이면 리버설), 표 B·C는 Cross Processing일 때만 채웁니다. 표 D는 `CalcBasicGammaCorrectionTable`의 출력이고, 하드웨어 감마 블록(서술자 ID 10)에는 이 표 D가 들어갑니다.
-- `ColorMatchingService_MakeColorReproductionLutParam` (`0x8041c7dc`, 서술자 ID `0x13`, `0x19c0`바이트): 9 × 9 × 9개의 RGB 값을 만듭니다. 축마다 격자 아홉 개는 표 D가 처음으로 `0, 512, …, 3584, 4095`에 이르는 입력 위치입니다. 격자점마다 ① R·G·B의 크기 순서로 여섯 행렬 중 하나를 고르고 ② `행렬 × RGB >> 8` ③ Y·Cb·Cr로 바꾸고(`306 601 117 / -173 -339 512 / 512 -429 -83`, `>> 10`) ④ 행렬 출력의 G가 256 이하이면 Cb·Cr에 `arwCChromaSuppressionRatioLut[min(2 × (256 − G), 2047)] / 8192`를 곱하고(검정에서 0.875) ⑤ RGB로 되돌려(`1436`, `-352 -731`, `1815`, `>> 10`) 0…4095로 제한한 뒤 ⑥ R은 A에서, G와 B는 별도 표가 있으면 각각 B와 C에서, 없으면 A에서 값을 읽습니다.
+- `ColorMatchingService_MakeColorReproductionLutParam` (`0x8041c7dc`, 서술자 ID `0x13`, `0x19c0`바이트): 9 × 9 × 9개의 RGB 값을 만듭니다. 공개 모델은 축마다 처음 여덟 점에 표 D가 각 목표 `0, 512, …, 3584` 이상이 되는 첫 입력을 쓰고, [아홉째 점에는 4095를 씁니다](grid-endpoint.md). 격자점마다 ① R·G·B의 크기 순서로 여섯 행렬 중 하나를 고르고 ② `행렬 × RGB >> 8` ③ Y·Cb·Cr로 바꾸고(`306 601 117 / -173 -339 512 / 512 -429 -83`, `>> 10`) ④ 행렬 출력의 G가 256 이하이면 Cb·Cr에 `arwCChromaSuppressionRatioLut[min(2 × (256 − G), 2047)] / 8192`를 곱하고(검정에서 0.875) ⑤ RGB로 되돌려(`1436`, `-352 -731`, `1815`, `>> 10`) 0…4095로 제한한 뒤 ⑥ R은 A에서, G와 B는 별도 표가 있으면 각각 B와 C에서, 없으면 A에서 값을 읽습니다.
 
 따라서 Q7은 색 행렬과 감마를 따로 적용하지 않고, 기본 감마(표 D)를 거친 값으로 이 3차원 표를 찾아 보간합니다. 격자점에서는 `감마(암부 채도 억제(행렬 × RGB))`와 같고, 격자점 사이는 회로의 보간에 따릅니다. 감마 루틴들은 색 공간 설정을 읽지 않습니다.
 

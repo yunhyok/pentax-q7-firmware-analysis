@@ -84,7 +84,7 @@
 <li><strong>색 행렬 여섯 개</strong>: <code>MakeColorMatrix</code>(<code>0x8041c180</code>)가 <code>채도 × MakeUp6[i] × CameraBasic</code>을 32로 나누고 대각 성분을 행의 합 256에 맞추어 저장합니다.</li>
 <li><strong>서술자 A·B(CM·FC1)</strong>: 서술자 A(<code>+0x18</code>)는 단위행렬 기반 이득 행렬이고 서술자 B(FC1)는 <code>HueShift × YCbCr</code>(AdobeRGB면 <code>arcnsSRGBAdobeRGB</code> 곱)에 조색 Cb·Cr 오프셋을 <code>0x800</code> 더해 넣습니다.</li>
 <li><strong>일반 감마 · 리버설 · 기본 감마</strong>: <code>CalcGammaCorrectionTable</code>(<code>0x8041d058</code>)은 128..2048 5개 열 256점 가운데 앞 129점(0..128)을 쓰고 위쪽은 직선으로 잇습니다. <code>CalcBasicGammaCorrectionTable</code>(<code>0x8041d7e8</code>)은 고정 대비(−7, −4, −6)로 256점을 모두 써서 표 D를 만듭니다.</li>
-<li><strong>3차원 표(<code>0x8041c7dc</code>)</strong>: 표 D가 처음 <code>0, 512, …, 4095</code>에 닿는 입력 9점을 축마다 골라 729점에서 RGB 크기 순서 행렬, YCbCr 변환, <code>arwCChromaSuppressionRatioLut</code> 암부 억제, 표 A 조회를 순서대로 실행합니다.</li>
+<li><strong>3차원 표(<code>0x8041c7dc</code>)</strong>의 공개 모델은 축마다 표 D가 각 목표 <code>0, 512, …, 3584</code> 이상이 되는 첫 입력 여덟 개와 <a href="../guide-color.html#grid-endpoint">마지막 입력 4095</a>를 씁니다. 729점에서 RGB 크기 순서에 따른 행렬 적용, YCbCr 변환, <code>arwCChromaSuppressionRatioLut</code> 암부 억제, 표 A 조회를 순서대로 실행합니다.</li>
 </ul>
 </section>
 

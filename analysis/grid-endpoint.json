@@ -1,0 +1,213 @@
+{
+  "scope": "Q7 1.01, v=512, shared RGB endpoint. Public model and prior test criterion only. No original code, photo or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "cross-processing.json": "87831620e38a3f12f0ca078d156f2e8295cc73b414b3f5e5ac5189f934f5f693",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "crossings": [
+    {
+      "level": 0,
+      "first_ge": 0,
+      "previous": null,
+      "output": 0,
+      "equal_count": 1
+    },
+    {
+      "level": 512,
+      "first_ge": 75,
+      "previous": 506,
+      "output": 512,
+      "equal_count": 1
+    },
+    {
+      "level": 1024,
+      "first_ge": 179,
+      "previous": 1022,
+      "output": 1025,
+      "equal_count": 0
+    },
+    {
+      "level": 1536,
+      "first_ge": 337,
+      "previous": 1534,
+      "output": 1537,
+      "equal_count": 0
+    },
+    {
+      "level": 2048,
+      "first_ge": 591,
+      "previous": 2047,
+      "output": 2049,
+      "equal_count": 0
+    },
+    {
+      "level": 2560,
+      "first_ge": 1060,
+      "previous": 2559,
+      "output": 2560,
+      "equal_count": 1
+    },
+    {
+      "level": 3072,
+      "first_ge": 1845,
+      "previous": 3071,
+      "output": 3072,
+      "equal_count": 2
+    },
+    {
+      "level": 3584,
+      "first_ge": 2876,
+      "previous": 3583,
+      "output": 3584,
+      "equal_count": 2
+    },
+    {
+      "level": 4095,
+      "first_ge": 4000,
+      "previous": 4094,
+      "output": 4095,
+      "equal_count": 96
+    }
+  ],
+  "identity": {
+    "trials": 96,
+    "first_saturation": {
+      "endpoint": 4000,
+      "min": 0,
+      "max": 4002,
+      "count_4095": 0,
+      "first_max_input": [
+        75,
+        4000,
+        4000
+      ],
+      "first_max_output": [
+        75,
+        3999,
+        4002
+      ],
+      "white_node": [
+        4000,
+        4000,
+        4000
+      ]
+    },
+    "matching_min_max": [
+      {
+        "endpoint": 4094,
+        "min": 0,
+        "max": 4095,
+        "count_4095": 17,
+        "first_max_input": [
+          0,
+          1060,
+          4094
+        ],
+        "first_max_output": [
+          2,
+          1059,
+          4095
+        ],
+        "white_node": [
+          4094,
+          4094,
+          4094
+        ]
+      },
+      {
+        "endpoint": 4095,
+        "min": 0,
+        "max": 4095,
+        "count_4095": 51,
+        "first_max_input": [
+          0,
+          179,
+          4095
+        ],
+        "first_max_output": [
+          2,
+          178,
+          4095
+        ],
+        "white_node": [
+          4095,
+          4095,
+          4095
+        ]
+      }
+    ],
+    "white_node_red_byte_offset": "0x1128"
+  },
+  "monochrome": {
+    "grid_first_vs_last": {
+      "changed_rgb_nodes": 217,
+      "max_channel_difference_12bit": 32
+    },
+    "input_half_step": 5e-05,
+    "patches": [
+      {
+        "number": 16,
+        "endpoint_bands": [
+          {
+            "inclusive": [
+              4000,
+              4095
+            ],
+            "r_equals_g_equals_b": 222
+          }
+        ],
+        "published_model": [
+          222,
+          222,
+          222
+        ],
+        "camera_jpeg": [
+          225,
+          225,
+          225
+        ]
+      },
+      {
+        "number": 19,
+        "endpoint_bands": [
+          {
+            "inclusive": [
+              4000,
+              4064
+            ],
+            "r_equals_g_equals_b": 241
+          },
+          {
+            "inclusive": [
+              4065,
+              4095
+            ],
+            "r_equals_g_equals_b": 242
+          }
+        ],
+        "published_model": [
+          242,
+          242,
+          242
+        ],
+        "camera_jpeg": [
+          245,
+          245,
+          245
+        ]
+      }
+    ]
+  },
+  "full_chart": {
+    "matched_published_model": 24,
+    "uses_outer_node": [
+      16,
+      19
+    ],
+    "rounded_patches_changed_at_first_saturation": [
+      19
+    ]
+  }
+}
