@@ -1,0 +1,494 @@
+{
+  "scope": "Q7 1.01 public model only. Shared diagonal layout, v=512. Each mode alone. Synthetic pre-gamma linear RGB / 4095, independent unknown integer offsets per candidate, probe and channel. No native, image or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "optimal_interpolants": 64,
+  "max_outcomes_two_inputs": 16,
+  "minimum_extra_inputs": 3,
+  "direction_tuple_counts_by_prefix": {
+    "matching_face_splits": {
+      "probes": [
+        4,
+        16,
+        64
+      ],
+      "alternative_last": [
+        4,
+        16,
+        32
+      ]
+    },
+    "continuous_rgb": {
+      "probes": [
+        4,
+        16,
+        64
+      ],
+      "alternative_last": [
+        4,
+        16,
+        32
+      ]
+    }
+  },
+  "probes": [
+    {
+      "rgb12": [
+        34,
+        32,
+        121
+      ],
+      "cell": [
+        0,
+        0,
+        1
+      ],
+      "rgb8_by_diagonal": {
+        "bright": {
+          "000-111": [
+            11,
+            5,
+            51
+          ],
+          "100-011": [
+            14,
+            9,
+            52
+          ],
+          "010-101": [
+            12,
+            16,
+            48
+          ],
+          "001-110": [
+            13,
+            12,
+            48
+          ]
+        },
+        "portrait": {
+          "000-111": [
+            11,
+            5,
+            50
+          ],
+          "100-011": [
+            14,
+            9,
+            51
+          ],
+          "010-101": [
+            13,
+            16,
+            47
+          ],
+          "001-110": [
+            13,
+            12,
+            47
+          ]
+        },
+        "vibrant": {
+          "000-111": [
+            10,
+            1,
+            46
+          ],
+          "100-011": [
+            16,
+            5,
+            47
+          ],
+          "010-101": [
+            13,
+            16,
+            43
+          ],
+          "001-110": [
+            13,
+            12,
+            43
+          ]
+        }
+      },
+      "min_linf_by_input_radius": {
+        "0": {
+          "bright": 4,
+          "portrait": 4,
+          "vibrant": 4
+        },
+        "1": {
+          "bright": 3,
+          "portrait": 3,
+          "vibrant": 4
+        },
+        "2": {
+          "bright": 2,
+          "portrait": 2,
+          "vibrant": 2
+        },
+        "3": {
+          "bright": 1,
+          "portrait": 0,
+          "vibrant": 2
+        }
+      }
+    },
+    {
+      "rgb12": [
+        447,
+        122,
+        34
+      ],
+      "cell": [
+        3,
+        1,
+        0
+      ],
+      "rgb8_by_diagonal": {
+        "bright": {
+          "000-111": [
+            129,
+            19,
+            0
+          ],
+          "100-011": [
+            126,
+            26,
+            0
+          ],
+          "010-101": [
+            126,
+            31,
+            14
+          ],
+          "001-110": [
+            129,
+            19,
+            13
+          ]
+        },
+        "portrait": {
+          "000-111": [
+            129,
+            14,
+            0
+          ],
+          "100-011": [
+            126,
+            25,
+            0
+          ],
+          "010-101": [
+            126,
+            29,
+            12
+          ],
+          "001-110": [
+            129,
+            16,
+            11
+          ]
+        },
+        "vibrant": {
+          "000-111": [
+            138,
+            21,
+            2
+          ],
+          "100-011": [
+            134,
+            28,
+            1
+          ],
+          "010-101": [
+            133,
+            35,
+            14
+          ],
+          "001-110": [
+            138,
+            21,
+            12
+          ]
+        }
+      },
+      "min_linf_by_input_radius": {
+        "0": {
+          "bright": 7,
+          "portrait": 11,
+          "vibrant": 7
+        },
+        "1": {
+          "bright": 6,
+          "portrait": 9,
+          "vibrant": 6
+        },
+        "2": {
+          "bright": 4,
+          "portrait": 8,
+          "vibrant": 5
+        },
+        "3": {
+          "bright": 3,
+          "portrait": 7,
+          "vibrant": 4
+        }
+      }
+    },
+    {
+      "rgb12": [
+        788,
+        250,
+        250
+      ],
+      "cell": [
+        4,
+        2,
+        2
+      ],
+      "rgb8_by_diagonal": {
+        "bright": {
+          "000-111": [
+            166,
+            24,
+            72
+          ],
+          "100-011": [
+            161,
+            35,
+            75
+          ],
+          "010-101": [
+            160,
+            44,
+            61
+          ],
+          "001-110": [
+            165,
+            22,
+            58
+          ]
+        },
+        "portrait": {
+          "000-111": [
+            165,
+            17,
+            67
+          ],
+          "100-011": [
+            161,
+            33,
+            71
+          ],
+          "010-101": [
+            160,
+            42,
+            57
+          ],
+          "001-110": [
+            165,
+            17,
+            55
+          ]
+        },
+        "vibrant": {
+          "000-111": [
+            172,
+            19,
+            69
+          ],
+          "100-011": [
+            168,
+            33,
+            74
+          ],
+          "010-101": [
+            166,
+            46,
+            61
+          ],
+          "001-110": [
+            172,
+            21,
+            55
+          ]
+        }
+      },
+      "min_linf_by_input_radius": {
+        "0": {
+          "bright": 11,
+          "portrait": 12,
+          "vibrant": 13
+        },
+        "1": {
+          "bright": 10,
+          "portrait": 11,
+          "vibrant": 12
+        },
+        "2": {
+          "bright": 9,
+          "portrait": 10,
+          "vibrant": 11
+        },
+        "3": {
+          "bright": 8,
+          "portrait": 8,
+          "vibrant": 10
+        }
+      }
+    }
+  ],
+  "alternative_last_probe": {
+    "rgb12": [
+      788,
+      250,
+      122
+    ],
+    "cell": [
+      4,
+      2,
+      1
+    ],
+    "rgb8_by_diagonal": {
+      "bright": {
+        "000-111": [
+          169,
+          36,
+          7
+        ],
+        "100-011": [
+          163,
+          44,
+          19
+        ],
+        "010-101": [
+          163,
+          49,
+          31
+        ],
+        "001-110": [
+          168,
+          37,
+          27
+        ]
+      },
+      "portrait": {
+        "000-111": [
+          169,
+          28,
+          6
+        ],
+        "100-011": [
+          163,
+          42,
+          16
+        ],
+        "010-101": [
+          162,
+          47,
+          27
+        ],
+        "001-110": [
+          168,
+          28,
+          25
+        ]
+      },
+      "vibrant": {
+        "000-111": [
+          178,
+          36,
+          9
+        ],
+        "100-011": [
+          170,
+          46,
+          24
+        ],
+        "010-101": [
+          169,
+          53,
+          30
+        ],
+        "001-110": [
+          176,
+          37,
+          26
+        ]
+      }
+    },
+    "min_linf_by_input_radius": {
+      "0": {
+        "bright": 8,
+        "portrait": 11,
+        "vibrant": 7
+      }
+    }
+  },
+  "min_linf_by_input_radius": {
+    "0": {
+      "bright": 4,
+      "portrait": 4,
+      "vibrant": 4
+    },
+    "1": {
+      "bright": 3,
+      "portrait": 3,
+      "vibrant": 4
+    },
+    "2": {
+      "bright": 2,
+      "portrait": 2,
+      "vibrant": 2
+    },
+    "3": {
+      "bright": 1,
+      "portrait": 0,
+      "vibrant": 2
+    }
+  },
+  "first_probe_collisions": {
+    "portrait_input_radius_3": {
+      "rgb12_by_diagonal": {
+        "100-011": [
+          31,
+          35,
+          118
+        ],
+        "001-110": [
+          34,
+          29,
+          124
+        ]
+      },
+      "same_rgb8": [
+        13,
+        11,
+        49
+      ]
+    },
+    "bright_exact_input_output_radius_2": {
+      "nominal_rgb8_by_diagonal": {
+        "000-111": [
+          11,
+          5,
+          51
+        ],
+        "100-011": [
+          14,
+          9,
+          52
+        ]
+      },
+      "same_observed_rgb8": [
+        12,
+        7,
+        51
+      ]
+    }
+  }
+}
