@@ -1,0 +1,366 @@
+{
+  "scope": "Q7 1.01 public model, v=512. Fixed probes, each mode alone, known at decoding. Independent integer uncertainties per candidate, point and channel. No native or device replay.",
+  "sha256_lf": {
+    "color-engine-tables.json": "48079adfd1feea4c782134fd43998b7ae6ddeffdb7d92d239d6669b0991ada17",
+    "q7-color-validation.json": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "chart-session-validation.json": "59fcdbdc5ff51e3380094d3f8d49a4f74781635a6bfb921228ed5a3c468604a6"
+  },
+  "input_radius_rgb12": 2,
+  "output_radius_rgb8": 1,
+  "g0_cells_below_two": 24,
+  "g0_remaining_cells": {
+    "(0, 0, 0)": {
+      "centers": 421875,
+      "boxes": 4551,
+      "excluded_by_mode": {
+        "bright": 421875
+      }
+    },
+    "(0, 0, 1)": {
+      "centers": 585000,
+      "boxes": 5663,
+      "excluded_by_mode": {
+        "bright": 585000
+      }
+    },
+    "(0, 0, 2)": {
+      "centers": 888750,
+      "boxes": 8012,
+      "excluded_by_mode": {
+        "vibrant": 888750
+      }
+    },
+    "(1, 0, 0)": {
+      "centers": 585000,
+      "boxes": 6349,
+      "excluded_by_mode": {
+        "bright": 585000
+      }
+    },
+    "(1, 0, 2)": {
+      "centers": 1232400,
+      "boxes": 10080,
+      "excluded_by_mode": {
+        "bright": 1232400
+      }
+    },
+    "(1, 0, 4)": {
+      "centers": 3658200,
+      "boxes": 29610,
+      "excluded_by_mode": {
+        "bright": 3658200
+      }
+    },
+    "(1, 0, 5)": {
+      "centers": 6123000,
+      "boxes": 49455,
+      "excluded_by_mode": {
+        "vibrant": 6123000
+      }
+    },
+    "(2, 0, 0)": {
+      "centers": 888750,
+      "boxes": 7473,
+      "excluded_by_mode": {
+        "bright": 870577,
+        "vibrant": 18173
+      }
+    },
+    "(2, 0, 1)": {
+      "centers": 1232400,
+      "boxes": 10080,
+      "excluded_by_mode": {
+        "bright": 1232400
+      }
+    }
+  },
+  "centers_excluded": 15615375,
+  "witness_boxes": 131273,
+  "diagonal_pairs": [
+    [
+      "000-111",
+      "100-011"
+    ],
+    [
+      "000-111",
+      "010-101"
+    ],
+    [
+      "000-111",
+      "001-110"
+    ],
+    [
+      "100-011",
+      "010-101"
+    ],
+    [
+      "100-011",
+      "001-110"
+    ],
+    [
+      "010-101",
+      "001-110"
+    ]
+  ],
+  "common_probes": [
+    {
+      "rgb12": [
+        248,
+        33,
+        35
+      ],
+      "cell": [
+        2,
+        0,
+        0
+      ],
+      "pair_distances": {
+        "bright": [
+          6,
+          10,
+          4,
+          3,
+          1,
+          5
+        ],
+        "portrait": [
+          5,
+          9,
+          3,
+          3,
+          3,
+          7
+        ],
+        "vibrant": [
+          5,
+          12,
+          4,
+          6,
+          1,
+          6
+        ]
+      }
+    },
+    {
+      "rgb12": [
+        244,
+        30,
+        55
+      ],
+      "cell": [
+        2,
+        0,
+        0
+      ],
+      "pair_distances": {
+        "bright": [
+          6,
+          8,
+          2,
+          2,
+          3,
+          5
+        ],
+        "portrait": [
+          5,
+          8,
+          1,
+          2,
+          3,
+          6
+        ],
+        "vibrant": [
+          6,
+          9,
+          3,
+          3,
+          3,
+          6
+        ]
+      }
+    },
+    {
+      "rgb12": [
+        40,
+        122,
+        228
+      ],
+      "cell": [
+        0,
+        1,
+        2
+      ],
+      "pair_distances": {
+        "bright": [
+          8,
+          6,
+          3,
+          3,
+          5,
+          3
+        ],
+        "portrait": [
+          8,
+          5,
+          3,
+          3,
+          6,
+          3
+        ],
+        "vibrant": [
+          7,
+          6,
+          3,
+          6,
+          7,
+          4
+        ]
+      }
+    },
+    {
+      "rgb12": [
+        788,
+        250,
+        250
+      ],
+      "cell": [
+        4,
+        2,
+        2
+      ],
+      "pair_distances": {
+        "bright": [
+          9,
+          18,
+          10,
+          12,
+          14,
+          20
+        ],
+        "portrait": [
+          13,
+          22,
+          10,
+          11,
+          14,
+          22
+        ],
+        "vibrant": [
+          12,
+          25,
+          12,
+          11,
+          16,
+          22
+        ]
+      }
+    }
+  ],
+  "additional_bright_first": {
+    "rgb12": [
+      243,
+      28,
+      49
+    ],
+    "cell": [
+      2,
+      0,
+      0
+    ],
+    "pair_distances": {
+      "bright": [
+        6,
+        9,
+        3,
+        3,
+        3,
+        6
+      ],
+      "portrait": [
+        5,
+        8,
+        2,
+        2,
+        3,
+        6
+      ],
+      "vibrant": [
+        5,
+        10,
+        3,
+        4,
+        1,
+        6
+      ]
+    }
+  },
+  "mode_specific_probes": {
+    "bright": [
+      [
+        243,
+        28,
+        49
+      ],
+      [
+        40,
+        122,
+        228
+      ],
+      [
+        788,
+        250,
+        250
+      ]
+    ],
+    "portrait": [
+      [
+        248,
+        33,
+        35
+      ],
+      [
+        40,
+        122,
+        228
+      ],
+      [
+        788,
+        250,
+        250
+      ]
+    ],
+    "vibrant": [
+      [
+        244,
+        30,
+        55
+      ],
+      [
+        40,
+        122,
+        228
+      ],
+      [
+        788,
+        250,
+        250
+      ]
+    ]
+  },
+  "minimum_linf": {
+    "bright": {
+      "common": 3,
+      "mode_specific": 3
+    },
+    "portrait": {
+      "common": 3,
+      "mode_specific": 3
+    },
+    "vibrant": {
+      "common": 3,
+      "mode_specific": 3
+    }
+  },
+  "minimum_common_probes": 4,
+  "minimum_mode_specific_probes": 3
+}
