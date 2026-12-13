@@ -1,0 +1,136 @@
+{
+  "scope": "Q7 1.01 공개 기록 대조. 주소 순서와 분기 목적지만으로 실제 경로·표본 수·보정식은 미확정.",
+  "sources": [
+    "deep-evidence",
+    "portability-evidence",
+    "lens-foundation",
+    "af-completion"
+  ],
+  "distinct_functions": 390,
+  "transfers": {
+    "call": 2763,
+    "indirect-call": 105,
+    "indirect-jump": 37,
+    "jump": 76
+  },
+  "fit_entry": "0x8037d704",
+  "callers": {
+    "CalcFocus": {
+      "fit_call": "0x8037dccc",
+      "delay_slot": "0x8037dcd0",
+      "argument": "a0",
+      "role": "sample_count",
+      "from_register": "t1",
+      "calls_at_lower_addresses": 19,
+      "calls_at_higher_addresses": 20,
+      "other_named_calls": {
+        "0x8037d8c8": "GetAutoExposureConfig",
+        "0x8037dcd4": "DataHelper_IsEnableAfAssistBeam",
+        "0x8037df38": "LensDataServer_GetLensIdPLC",
+        "0x8037df64": "LensDataServer_GetDesinedFocalLength",
+        "0x8037dfe4": "LensDataServer_GetDesinedFocalLength"
+      },
+      "incoming_direct_calls_or_jumps_to_extent": [
+        "0x80384f88"
+      ]
+    },
+    "WobbCalcFocus": {
+      "fit_call": "0x80381494",
+      "delay_slot": "0x80381498",
+      "argument": "a1",
+      "role": "positions_pointer",
+      "load_base": "r30",
+      "byte_offset": 28,
+      "calls_at_lower_addresses": 22,
+      "calls_at_higher_addresses": 5,
+      "other_named_calls": {},
+      "incoming_direct_calls_or_jumps_to_extent": []
+    }
+  },
+  "worker_branch": {
+    "normal_call": "0x80384f88",
+    "t9_definition": "0x80384fac",
+    "constant": "0x8000",
+    "compare_v0_t9": "0x80384fb8",
+    "equal": "0x80384840",
+    "unequal": "0x80384fc0",
+    "correction_call": "0x80384fdc",
+    "missing_between_call_and_test": [
+      "0x80384f8c",
+      "0x80384f90",
+      "0x80384f94",
+      "0x80384f98",
+      "0x80384f9c",
+      "0x80384fa4",
+      "0x80384fa8",
+      "0x80384fb0",
+      "0x80384fb4"
+    ],
+    "branch_delay_slot_recorded": false
+  },
+  "longest_common_direct_call_runs": [
+    {
+      "targets": [
+        "__fixdfsi",
+        "__extendsfdf2",
+        "__subdf3",
+        "__muldf3",
+        "__fixdfsi"
+      ],
+      "occurrences": [
+        [
+          "CalcFocus",
+          "0x8037da5c",
+          "0x8037daa4"
+        ],
+        [
+          "WobbCalcFocus",
+          "0x80381334",
+          "0x80381384"
+        ]
+      ]
+    },
+    {
+      "targets": [
+        "__floatsisf",
+        "__floatsisf",
+        "__divsf3",
+        "__mulsf3",
+        "__fixsfsi"
+      ],
+      "occurrences": [
+        [
+          "CalcFocus",
+          "0x8037db00",
+          "0x8037db34"
+        ],
+        [
+          "WobbCalcFocus",
+          "0x80381518",
+          "0x80381550"
+        ],
+        [
+          "WobbAfMain_Thread",
+          "0x803821e8",
+          "0x80382220"
+        ],
+        [
+          "WobbAfMain_Thread",
+          "0x80383628",
+          "0x80383660"
+        ],
+        [
+          "WobbAfMain_Thread",
+          "0x803838ec",
+          "0x80383924"
+        ]
+      ]
+    }
+  ],
+  "wobble_thread_indirect_sites": [
+    "0x80381d84",
+    "0x80381e88",
+    "0x803826e0",
+    "0x80382a20"
+  ]
+}

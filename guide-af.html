@@ -200,6 +200,9 @@
 </tbody></table></div>
 <div class="callout warn"><strong class="label">주의</strong>
 <p>초기 함수 분석(문서 A)은 <code>LensDriveControl</code>의 간접 호출 수신자를 “미확정”으로 적었습니다. 이 수신자는 이후 문서 C에서 초기화 바인딩을 실행해 확인했습니다. 두 문서를 함께 읽을 때는 문서 C의 결론이 최신입니다.</p></div>
+<h3 id="af-fit-callers">두 AF 함수는 초점 추정기에 무엇을 넘기나</h3>
+<p><span class="badge static">공개 기록 대조</span> 초점 추정기에 진입하기 직전 <code>CalcFocus</code>는 표본 수를 전달하고 <code>WobbCalcFocus</code>는 위치 배열의 주소를 읽어 전달합니다. 실제로 고른 표본 수와 범위는 미확인입니다.</p>
+<p>공개된 함수 390개에서 <code>WobbCalcFocus</code>로 직접 들어가는 호출이나 점프는 찾지 못했습니다. 워블 작업 함수에는 목적지가 알려지지 않은 간접 호출과 점프가 네 곳 있어 실제 경로를 더 확인해야 합니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-fit-callers.md">호출 인수와 보정 근거·재현 방법</a> · <a href="analysis/af-fit-callers.json">주소와 분기 대조 결과</a></p>
 <h3 id="af-fit-probes">초점 위치를 계산할 때 몇 점을 썼는지 알 수 있을까</h3>
 <p><span class="badge model">공개 기록과 모델 대조</span> 기존 AF 시험의 다섯 곡선에서 세 점을 고르는 151가지 모두 전체 표본과 같은 정수 꼭짓점이 나옵니다. 반환값만으로는 계산에 쓴 점의 수와 소수부 처리 방식을 구별할 수 없습니다. 합과 행렬식 계산 및 소수부 버림에는 별도의 정적 분석 근거가 있습니다.</p>
 <p>기존 두 번째 시험의 대비를 각각 최대 2만큼 바꾸면 다섯 점과 세 점 계산에 정수 변환 세 방식을 조합한 여섯 경우를 두 입력으로 구별할 수 있습니다. 새 입력은 원본에서 아직 실행하지 않았습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-fit-probes.md">두 입력과 예측값·재현 방법</a> · <a href="analysis/af-fit-probes.json">비교 결과</a></p>
