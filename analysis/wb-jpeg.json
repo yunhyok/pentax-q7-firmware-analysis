@@ -1,0 +1,261 @@
+{
+  "scope": "Q7 1.01 공개 기록과 가설 비교. 원본 실행·사진 재처리·실기 확인 없음.",
+  "input_sha256_lf": {
+    "q7-color-validation": "83cd42c117eae39bbfb121bc98f68d179280ac3f1fc3c9269a9d19b03eab49ca",
+    "wb-presets": "10074d5a7332809080c59c8e823ecf6acd1b5d446d7fd92223c2c4bec3641382"
+  },
+  "green": 8192,
+  "observed": {
+    "reversal": {
+      "files": [
+        "IMGP1150.JPG"
+      ],
+      "RB": [
+        13056,
+        15552
+      ]
+    },
+    "other": {
+      "files": [
+        "IMGP1142.JPG",
+        "IMGP1143.JPG",
+        "IMGP1144.JPG",
+        "IMGP1145.JPG",
+        "IMGP1146.JPG",
+        "IMGP1147.JPG",
+        "IMGP1148.JPG",
+        "IMGP1149.JPG",
+        "IMGP1151.JPG",
+        "IMGP1152.JPG"
+      ],
+      "RB": [
+        12960,
+        15968
+      ]
+    }
+  },
+  "model": "z=floor(k*x/n + d/256), y=32*floor((z+a)/32) 또는 y=z",
+  "coefficients_RB": [
+    8755,
+    26829
+  ],
+  "shared_d_inclusive": [
+    0,
+    21
+  ],
+  "order": [
+    "reversal_R",
+    "reversal_B",
+    "other_R",
+    "other_B"
+  ],
+  "blue_brackets_n256": {
+    "reversal": [
+      {
+        "x": 148,
+        "integer": 15510,
+        "down": 15488,
+        "nearest": 15520
+      },
+      {
+        "x": 149,
+        "integer": 15615,
+        "down": 15584,
+        "nearest": 15616
+      }
+    ],
+    "other": [
+      {
+        "x": 152,
+        "integer": 15929,
+        "down": 15904,
+        "nearest": 15936
+      },
+      {
+        "x": 153,
+        "integer": 16034,
+        "down": 16032,
+        "nearest": 16032
+      }
+    ]
+  },
+  "feasible_a_inclusive_for_every_d": {
+    "256": [],
+    "512": [
+      0,
+      17
+    ],
+    "1024": [
+      0,
+      31
+    ],
+    "2048": [
+      0,
+      31
+    ],
+    "4096": [
+      0,
+      31
+    ],
+    "8192": [
+      0,
+      31
+    ],
+    "16384": [
+      0,
+      31
+    ],
+    "32768": [
+      0,
+      31
+    ]
+  },
+  "feasible_n_without_final_step_for_every_d": [
+    32768
+  ],
+  "numerator_ranges_for_every_d": {
+    "down": {
+      "denominator": 512,
+      "inclusive": [
+        [
+          764,
+          765
+        ],
+        [
+          297,
+          297
+        ],
+        [
+          758,
+          759
+        ],
+        [
+          305,
+          305
+        ]
+      ]
+    },
+    "nearest": {
+      "denominator": 512,
+      "inclusive": [
+        [
+          763,
+          764
+        ],
+        [
+          297,
+          297
+        ],
+        [
+          757,
+          758
+        ],
+        [
+          305,
+          305
+        ]
+      ]
+    },
+    "up_after_floor": {
+      "denominator": 1024,
+      "inclusive": [
+        [
+          1524,
+          1527
+        ],
+        [
+          593,
+          593
+        ],
+        [
+          1513,
+          1515
+        ],
+        [
+          609,
+          609
+        ]
+      ]
+    }
+  },
+  "examples_d0": {
+    "n512": [
+      {
+        "x": 764,
+        "integer": 13064,
+        "down": 13056,
+        "nearest": 13056
+      },
+      {
+        "x": 297,
+        "integer": 15562,
+        "down": 15552,
+        "nearest": 15552
+      },
+      {
+        "x": 758,
+        "integer": 12961,
+        "down": 12960,
+        "nearest": 12960
+      },
+      {
+        "x": 305,
+        "integer": 15982,
+        "down": 15968,
+        "nearest": 15968
+      }
+    ],
+    "n32768_no_final_step": [
+      {
+        "x": 48866,
+        "integer": 13056,
+        "down": 13056,
+        "nearest": 13056
+      },
+      {
+        "x": 18995,
+        "integer": 15552,
+        "down": 15552,
+        "nearest": 15552
+      },
+      {
+        "x": 48507,
+        "integer": 12960,
+        "down": 12960,
+        "nearest": 12960
+      },
+      {
+        "x": 19503,
+        "integer": 15968,
+        "down": 15968,
+        "nearest": 15968
+      }
+    ],
+    "n256_changed_blue_coefficient_26901": [
+      {
+        "x": 382,
+        "integer": 13064,
+        "down": 13056,
+        "nearest": 13056
+      },
+      {
+        "x": 148,
+        "integer": 15552,
+        "down": 15552,
+        "nearest": 15552
+      },
+      {
+        "x": 379,
+        "integer": 12961,
+        "down": 12960,
+        "nearest": 12960
+      },
+      {
+        "x": 152,
+        "integer": 15972,
+        "down": 15968,
+        "nearest": 15968
+      }
+    ]
+  }
+}
