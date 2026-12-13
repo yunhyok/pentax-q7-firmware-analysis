@@ -1,0 +1,42 @@
+{
+  "scope": "Q7 1.01 공개 AF 최대 속도 모델. 0이 아닌 캐시 상태. 원본 재실행·실기 확인 없음.",
+  "prior_cases_matching_both": 7,
+  "scale": 2147483648,
+  "coefficient_scaled": 8947849,
+  "matches_floor_5x_over_12": 65536,
+  "output_range": [
+    0,
+    27306
+  ],
+  "outputs_by_input_count": {
+    "1": 1,
+    "2": 16383,
+    "3": 10923
+  },
+  "product_steps_le_u16_sha256": "6a6812bb52d33b7ff30cb3bec989a791bd67ec45fcaf23df24b6906a7453b1eb",
+  "division_one_lower": {
+    "count": 353,
+    "first_raw": 252,
+    "last_raw": 65532,
+    "columns": [
+      "stored_reciprocal",
+      "direct_division"
+    ],
+    "first_stage_scaled": [
+      2254857984,
+      2254857728
+    ],
+    "second_stage_scaled": [
+      225485799424,
+      225485766656
+    ],
+    "first_steps": [
+      105,
+      104
+    ],
+    "last_steps": [
+      27305,
+      27304
+    ]
+  }
+}

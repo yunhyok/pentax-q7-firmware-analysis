@@ -200,6 +200,9 @@
 </tbody></table></div>
 <div class="callout warn"><strong class="label">주의</strong>
 <p>초기 함수 분석(문서 A)은 <code>LensDriveControl</code>의 간접 호출 수신자를 “미확정”으로 적었습니다. 이 수신자는 이후 문서 C에서 초기화 바인딩을 실행해 확인했습니다. 두 문서를 함께 읽을 때는 문서 C의 결론이 최신입니다.</p></div>
+<h3 id="af-speed">AF 최대 속도를 240으로 나눠 계산해도 될까</h3>
+<p><span class="badge model">공개 모델 대조</span> 캐시 상태가 0이 아닐 때 16비트 입력 65,536개 모두에서 공개 모델의 결과는 입력에 5를 곱하고 12로 나눈 몫과 같습니다. 첫 연산에서 저장된 상수를 곱하는 대신 240으로 나누면 353개가 한 단계씩 작아집니다. 입력 252에서 처음으로 105와 104로 갈립니다.</p>
+<p>기존 원본 시험 일곱 건은 두 계산법이 모두 같은 값을 냅니다. 이번 전수 비교에서는 원본을 다시 실행하지 않았습니다. 실제 렌즈의 속도 단위는 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-speed.md">반올림 과정과 재현 방법</a> · <a href="analysis/af-speed.json">전수 비교 결과</a></p>
 <h3 id="af-exit-sites">AF 종료 신호를 어디서 보내는가</h3>
 <p><span class="badge static">공개 기록 대조</span> 공개된 AF 함수 42개에서 이벤트 설정 호출을 여덟 곳 찾았습니다. AF 작업 스레드에서 직접 호출을 따라가면 이 중 네 곳이 연결됩니다. 이벤트 설정 호출과 <code>CAFDataServer_AFStop</code> 호출이 가까이 있는 곳이 두 군데입니다. 일반 스캔에서는 12바이트, 워블 스캔에서는 16바이트 차이입니다.</p>
 <p>이 거리는 코드 주소 차이입니다. 기존 시험에서는 같은 이벤트 설정 함수로 잠든 시퀀스를 깨우고(<code>0x10</code>) 종료를 기다렸습니다(<code>0x08</code>). 두 스캔의 호출에 어떤 이벤트 객체와 마스크가 쓰이는지는 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-exit-sites.md">근거와 반례·재현 방법</a> · <a href="analysis/af-exit-sites.json">호출 위치와 경로</a></p>
