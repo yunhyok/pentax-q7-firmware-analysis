@@ -200,6 +200,9 @@
 </tbody></table></div>
 <div class="callout warn"><strong class="label">주의</strong>
 <p>초기 함수 분석(문서 A)은 <code>LensDriveControl</code>의 간접 호출 수신자를 “미확정”으로 적었습니다. 이 수신자는 이후 문서 C에서 초기화 바인딩을 실행해 확인했습니다. 두 문서를 함께 읽을 때는 문서 C의 결론이 최신입니다.</p></div>
+<h3 id="af-fit-probes">초점 위치를 계산할 때 몇 점을 썼는지 알 수 있을까</h3>
+<p><span class="badge model">공개 기록과 모델 대조</span> 기존 AF 시험의 다섯 곡선에서 세 점을 고르는 151가지 모두 전체 표본과 같은 정수 꼭짓점이 나옵니다. 반환값만으로는 계산에 쓴 점의 수와 소수부 처리 방식을 구별할 수 없습니다. 합과 행렬식 계산 및 소수부 버림에는 별도의 정적 분석 근거가 있습니다.</p>
+<p>기존 두 번째 시험의 대비를 각각 최대 2만큼 바꾸면 다섯 점과 세 점 계산에 정수 변환 세 방식을 조합한 여섯 경우를 두 입력으로 구별할 수 있습니다. 새 입력은 원본에서 아직 실행하지 않았습니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-fit-probes.md">두 입력과 예측값·재현 방법</a> · <a href="analysis/af-fit-probes.json">비교 결과</a></p>
 <h3 id="af-speed">AF 최대 속도를 240으로 나눠 계산해도 될까</h3>
 <p><span class="badge model">공개 모델 대조</span> 캐시 상태가 0이 아닐 때 16비트 입력 65,536개 모두에서 공개 모델의 결과는 입력에 5를 곱하고 12로 나눈 몫과 같습니다. 첫 연산에서 저장된 상수를 곱하는 대신 240으로 나누면 353개가 한 단계씩 작아집니다. 입력 252에서 처음으로 105와 104로 갈립니다.</p>
 <p>기존 원본 시험 일곱 건은 두 계산법이 모두 같은 값을 냅니다. 이번 전수 비교에서는 원본을 다시 실행하지 않았습니다. 실제 렌즈의 속도 단위는 미확인입니다. <a href="https://github.com/yunhyok/pentax-q7-firmware-analysis/blob/main/docs/af-speed.md">반올림 과정과 재현 방법</a> · <a href="analysis/af-speed.json">전수 비교 결과</a></p>

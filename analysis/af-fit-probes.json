@@ -1,0 +1,109 @@
+{
+  "scope": "Q7 1.01 공개 AF 시험 기록과 유리수 모델. 새 입력은 예측이며 원본 재실행·실기 확인 없음.",
+  "matching_triples_by_case": [
+    10,
+    10,
+    10,
+    1,
+    120
+  ],
+  "matching_triples": 151,
+  "eleven_sample_recorded_return": 0,
+  "baseline": {
+    "positions": [
+      -8,
+      -6,
+      -4,
+      -2,
+      0
+    ],
+    "contrast": [
+      84,
+      96,
+      100,
+      96,
+      84
+    ],
+    "expected": -4
+  },
+  "vertex_columns": [
+    "all",
+    "three"
+  ],
+  "prediction_columns": [
+    "all_trunc",
+    "all_floor",
+    "all_nearest_even",
+    "three_trunc",
+    "three_floor",
+    "three_nearest_even"
+  ],
+  "by_contrast_radius": {
+    "1": {
+      "windows": 162,
+      "max_distinct_outputs_per_window": 3,
+      "nearest_disagreements": 0,
+      "separating_unordered_pairs": 0,
+      "windows_with_half_ties": 0,
+      "separating_pairs_if_ties_toward_positive": 0,
+      "separating_mirror_pairs": 0
+    },
+    "2": {
+      "windows": 1650,
+      "max_distinct_outputs_per_window": 3,
+      "nearest_disagreements": 150,
+      "separating_unordered_pairs": 225,
+      "windows_with_half_ties": 150,
+      "separating_pairs_if_ties_toward_positive": 450,
+      "separating_mirror_pairs": 15,
+      "best_mirror": {
+        "minimum_boundary_distance": "14/135",
+        "ties_for_best": 1,
+        "probes": [
+          {
+            "contrast": [
+              82,
+              98,
+              99,
+              94,
+              86
+            ],
+            "vertices": [
+              "-526/135",
+              "-14/3"
+            ],
+            "predictions": [
+              -3,
+              -4,
+              -4,
+              -4,
+              -5,
+              -5
+            ]
+          },
+          {
+            "contrast": [
+              86,
+              94,
+              99,
+              98,
+              82
+            ],
+            "vertices": [
+              "-554/135",
+              "-10/3"
+            ],
+            "predictions": [
+              -4,
+              -5,
+              -4,
+              -3,
+              -4,
+              -3
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
