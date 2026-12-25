@@ -125,7 +125,7 @@ Q7 1.01에서는 세 프리셋이 같은 세 표를 서로 다른 순서로 씁�
 
 **대조 방법**은 다음과 같습니다.
 
-- 선택 함수에서는 시계와 난수 시드 초기화 호출만 대체했습니다. 프리셋의 차이를 분리하려고 모드 9, 대비·키 4, +0x164와 +0x174는 0x2000으로 통일했습니다. 프리셋별 실제 촬영 기본값을 재현한 결과로 해석할 수 없습니다.
+- 선택 함수에서는 시계와 난수 시드 초기화 호출만 대체했습니다. 프리셋의 차이를 분리하려고 모드 9, 대비·키 4, +0x164와 +0x174는 0x2000으로 통일했습니다. 프리셋별 실제 촬영 기본값을 재현한 결과로 해석할 수 없습니다. 프리셋의 설정값은 [아래](#프리셋-세-개의-설정값과-메이커노트)에 따로 정리했습니다.
 - 각 프리셋에서 B·C의 입력 유무 네 조합을 따로 실행했습니다. 12회 × 3채널 × 4,096개 = 147,456개 값이 직접 조회한 값과 일치했습니다. 상위 설정 함수로 만든 결과 36,864개도 비활성 대조군의 A를 독립적으로 변환한 값과 같았습니다.
 - 원본 3차원 표 생성 함수에 단위행렬 여섯 개와 항등 감마 표를 넣어 각 격자점의 입력 주소를 구했습니다. 같은 함수에 프리셋별 A·B·C를 넣은 결과를 앞서 얻은 주소에서 조회한 값과 대조했습니다. 3 × 729개 격자점의 RGB가 모두 일치했습니다. 이번 검사는 표 선택과 전달을 검증하며 격자 위치 계산 자체와 회로의 보간은 별도 문제입니다.
 
@@ -198,6 +198,39 @@ python -m unittest discover -s tests -p "test_cross_distribution.py" -v
 python tools/check_cross_distribution.py .private/q7-check/main-expanded.elf --compare analysis/cross-distribution.json
 ```
 
+### 프리셋 세 개의 설정값과 메이커노트
+
+**세 프리셋은 모두 Muted에 채도 +4, 대비 −4를 준 설정입니다.** 프리셋 2와 3은 설정이 같고 표 순서만 다릅니다. 12월 13일 결산 뒤인 12월 25일에 추가한 기록입니다.
+
+프리셋 레코드 28바이트의 처음 여섯 바이트는 Custom Image 기본값 기록과 같은 순서(모드, 채도, 대비, 샤프니스, 키, 색상)입니다. 바이트 8은 조색 색이고 `+0x10`부터가 위의 표 번호입니다. 설정은 메뉴 값에 4를 더해 저장합니다.
+
+| 프리셋 | 레코드의 처음 9바이트 | 모드 | 채도 | 대비 | 샤프니스 | 키 | 조색 |
+|---|---|---|---:|---:|---:|---:|---|
+| 1 | `5 8 0 6 4 8 0 4 0` | 5 (Muted) | +4 | −4 | +2 | 0 | 0 (끔) |
+| 2 | `5 8 0 5 6 8 0 4 0` | 5 (Muted) | +4 | −4 | +1 | +2 | 0 (끔) |
+| 3 | `5 8 0 5 6 8 0 4 0` | 5 (Muted) | +4 | −4 | +1 | +2 | 0 (끔) |
+
+`CreateImageId`에 프리셋 번호와 갱신 플래그 1을 넣고 원본 MIPS 코드를 실행했습니다. 설정 구조체에는 세 곳만 기록됩니다. `+0x34`부터 여섯 바이트, `+0x3c`의 조색 색, `+0x44`부터 표 번호 세 개입니다. 레코드의 바이트 8을 3으로 바꾼 대조군에서는 `+0x3c`도 3이 됐습니다. 모노톤용 두 바이트(`+0x3a`, `+0x3b`)에는 쓰지 않습니다. 색상 자리의 8도 복사되지만, 아래 Studio 대조에서 원본 코드가 이 설정으로 만든 YC 변환은 색상 0일 때의 계산과 같았습니다.
+
+촬영 기록 `+0x1860`에는 모드, 채도, 색상, 키, 대비, 샤프니스, 0, R·G·B 표 번호의 열 값이 남습니다. 모드는 한 바이트, 다음 다섯 값은 32비트, 나머지 넷은 한 바이트씩입니다. 셔플 780건에서 확인한 순서와 같고 최근 기록(`0x80c53fcc`)에도 같은 값이 들어갑니다.
+
+| 프리셋 | 촬영 기록에 남는 열 값 |
+|---|---|
+| 1 | `5 8 8 4 0 6 0 0 1 2` |
+| 2 | `5 8 8 6 0 5 0 2 1 0` |
+| 3 | `5 8 8 6 0 5 0 2 0 1` |
+
+**JPEG의 메이커노트 `0x0235`에 이 열 값이 들어 있습니다.** 같은 DNG를 카메라에서 Cross Processing으로 현상한 JPEG의 `0x0235`는 `5 8 8 4 0 6 0 0 1 2`입니다. 프리셋 1을 선택했을 때 촬영 기록에 남는 값과 열 개가 모두 같습니다. 이 JPEG의 선택값(`0x007b`)은 즐겨찾기 3입니다. 즐겨찾기는 사용자 슬롯에 저장된 값을 읽으므로, 이 카메라의 슬롯에 프리셋 1과 같은 값이 들어 있었습니다. 촬영 기록을 메이커노트로 옮기는 코드는 추적하지 않았습니다. 색 비교는 [아래 표](#q7로-찍은-사진과의-비교)에 있습니다.
+
+**프리셋의 설정값으로 만든 색.** 위의 대조는 프리셋의 차이를 보려고 설정을 통일했습니다. 프리셋 자신의 설정으로 색 행렬, YC 변환, 채널별 곡선, 729개 격자점을 원본 코드와 비교한 결과는 firmware-color-studio 0.6.0의 [`tools/check_cross.py`](https://github.com/yunhyok/firmware-color-studio/blob/v0.6.0/tools/check_cross.py)와 [기록](https://github.com/yunhyok/firmware-color-studio/blob/v0.6.0/docs/cross-processing-verification.json)에 있습니다. 세 프리셋의 sRGB·Adobe RGB 여섯 경우가 모두 일치했습니다.
+
+[검증 코드](../tools/check_cross_presets.py) · [실행 기록](../analysis/cross-presets.json) · [펌웨어 없이 하는 회귀 검사](../tests/test_cross_presets.py)
+
+```bash
+python tools/check_cross_presets.py .private/q7-check/main-expanded.elf --compare analysis/cross-presets.json
+python -m unittest discover -s tests -p "test_cross_presets.py" -v
+```
+
 ## 3차원 표 뒤의 단계: 하이라이트 채도 억제
 
 `ImageQualityService_SetupChromaSuppression` (`0x80429108`)이 서술자 ID `0xca`(0x3c바이트)를 보냅니다. 내용은 `ResolutionControlService_SetupChromaSuppressionParam` (`0x8041fda8`)이 `arcntChromaSuppression`에서 `SvdToSvIndex(감도)`번째 기록을 골라 `+0x18`…`+0x38`에 그대로 옮긴 것입니다. 기록 31개가 모두 같으므로 감도와 무관합니다. 각 값의 뜻은 펌웨어에서 읽지 못했습니다(**정적 분석**: 값과 전달 경로까지).
@@ -253,11 +286,13 @@ ColorChecker Classic을 Q7(펌웨어 1.01)로 찍은 DNG 한 장입니다. ISO 1
 | Bleach Bypass, 조색 Green | – | 1.43 | 1.42 | 1.45 | 2.08 | |
 | Reversal Film | – | 1.37 | 1.50 | 0.98 | 3.04 | 2.13 / 12.24 |
 | Monochrome | – | 0.97 | 0.99 | 0.91 | 1.42 | 0.97 / 1.42 |
+| Cross Processing, 즐겨찾기 3 (프리셋 1과 같은 값) | – | 1.37 | 1.38 | 1.34 | 3.56 | |
 
 - 색상·키를 0이 아닌 값으로 현상한 Natural이 출고값 컷만큼 맞습니다. 메이커노트 값(채도 3, 색상 3, 키 `-1 0`, 대비 4)을 ExifTool의 값 표로 읽은 결과와 계산식이 함께 확인됩니다.
 - 메이커노트 `0x007f`는 Muted에서 0(조색 끔), Bleach Bypass에서 1(Green), 조색이 없는 모드에서 65535입니다. Muted의 조색 색도 이 태그에 기록됩니다.
 - **Reversal Film은 화이트밸런스가 다릅니다.** 같은 DNG인데 이 JPEG의 `0x0201`만 `13056 8192 8192 15552`이고 나머지 열 장은 DNG와 같은 `12960 8192 8192 15968`입니다. DNG의 값으로 계산하면 회색이 R·G +4, B −1(255 기준) 어긋나고, JPEG에 기록된 값으로 계산하면 위 표처럼 맞습니다. 이유는 아래 "Custom Image별 화이트밸런스" 절에 있습니다.
-- Cross Processing의 프리셋 3개는 채널별 곡선과 3차원 격자까지 검증했습니다. 셔플은 시드별 선택 조건을 확인했습니다. 실제 촬영 분포와 JPEG·Lightroom 비교는 남아 있습니다.
+- Cross Processing 행의 JPEG은 메이커노트 `0x0235`가 [프리셋 1의 값](#프리셋-세-개의-설정값과-메이커노트)과 같아 프리셋 1의 프로파일(DCP + XMP)로 비교했습니다. 가장 큰 차이는 moderate red 패치의 3.56입니다. 이 행은 firmware-color-studio 0.6.0으로 계산했고 [기록](https://github.com/yunhyok/firmware-color-studio/blob/v0.6.0/docs/chart-session-validation.json)은 그쪽에 있습니다. 같은 버전에서 Bleach Bypass 행은 1.41 / 1.40 / 1.46 / 2.07이고 나머지 아홉 행은 위와 같습니다.
+- Cross Processing의 프리셋 3개는 채널별 곡선과 3차원 격자까지 검증했습니다. 셔플은 시드별 선택 조건을 확인했습니다. 프리셋 2·3과 셔플 결과의 JPEG 비교, 실제 촬영 분포, Lightroom 비교는 남아 있습니다.
 
 ## Custom Image별 화이트밸런스: Reversal Film은 태양광으로 계산
 
@@ -303,7 +338,7 @@ Custom Image 열한 개 가운데 Reversal(6번)만 `cntWhiteBalanceReversal`을
 ## 한계
 
 - 에뮬레이터 대조는 루틴 다섯 개의 정수 계산에 한합니다. 기본 감마는 평상시 이득에서만 옮겼습니다.
-- 사진 비교는 한 대, 한 장면, ISO 100, sRGB이고 Custom Image 열 가지로 현상한 것입니다. 표에 없는 설정은 에뮬레이터 대조에 기댑니다.
+- 사진 비교는 한 대, 한 장면, ISO 100, sRGB이고 Custom Image 열 가지로 현상한 것입니다. Cross Processing은 프리셋 1과 같은 값으로 현상한 한 장뿐입니다. 표에 없는 설정은 에뮬레이터 대조에 기댑니다.
 - 하이라이트 채도 억제는 시작 밝기 200만 펌웨어의 값이고, 흰색에서 0이 되는 직선은 JPEG(밝기 200~225)에 맞춘 것입니다.
 - 사면체 보간과 `v = 512`, 감마 입력이 센서 값이라는 점은 이 사진에서 맞는 쪽을 고른 것입니다. 회로나 `+0x164`·`+0x174`를 쓰는 코드를 읽어 확인한 것이 아닙니다. 다른 감도, 하이라이트·섀도 보정에서 이 값들이 어떻게 달라지는지 모릅니다.
 - 2026-11-29 후속 검증에서는 같은 Q7 펌웨어 1.01 DNG를 카메라에서 직접 현상한 10종 Custom Image JPEG 전부를 실제 Adobe Lightroom Classic 16.0.1(Process Version 15.4, 0 EV, 16비트 sRGB TIFF) 출력과 대조했습니다(`analysis/q7-color-validation.json`). Landscape 단일 내장 JPEG(24패치 ΔE00 **2.857**, 렌즈 보정 켜짐 **2.635**)뿐 아니라 10종 바디 현상 JPEG 기준 펌웨어 DCP(+XMP)는 Monochrome **1.13**, Muted **1.68**, Bleach Bypass(Green 조색 DCP+XMP) **1.96**, Natural **2.63**, Portrait **2.94**, Bright **2.96**, Radiant **2.98**, Landscape **3.07**, Vibrant **3.26**, Reversal Film **3.77**으로 Adobe Standard(**3.80~18.20**)보다 전 모드에서 가깝습니다(Lightroom 하이라이트 압축으로 가장 밝은 회색 패치는 오프라인 DCP 대비 낮아집니다). 복수 조명·고감도 Lightroom 실측은 남아 있습니다.
