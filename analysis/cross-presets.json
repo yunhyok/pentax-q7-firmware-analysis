@@ -1,0 +1,244 @@
+{
+  "elf_sha256": "a973912dbce5c8e09422c0009892dd47e1d7088e8bd8c9020f2a9c8804149796",
+  "create_image_id": "0x804219c8",
+  "presets": [
+    {
+      "preset": 1,
+      "record": "0x804dbc64",
+      "bytes": [
+        5,
+        8,
+        0,
+        6,
+        4,
+        8,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        255,
+        0,
+        0,
+        0
+      ],
+      "rgb_indices": [
+        0,
+        1,
+        2
+      ],
+      "menu": {
+        "mode": 5,
+        "saturation": 4,
+        "contrast": -4,
+        "sharpness": 2,
+        "key": 0,
+        "hue": 4,
+        "toning": 0
+      },
+      "shot_record": [
+        5,
+        8,
+        8,
+        4,
+        0,
+        6,
+        0,
+        0,
+        1,
+        2
+      ],
+      "settings_written": [
+        [
+          "0x34",
+          "0x3a"
+        ],
+        [
+          "0x3c",
+          "0x3d"
+        ],
+        [
+          "0x44",
+          "0x50"
+        ]
+      ],
+      "shot_record_written": [
+        [
+          "0x1860",
+          "0x1861"
+        ],
+        [
+          "0x1864",
+          "0x187c"
+        ]
+      ]
+    },
+    {
+      "preset": 2,
+      "record": "0x804dbc48",
+      "bytes": [
+        5,
+        8,
+        0,
+        5,
+        6,
+        8,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        255,
+        0,
+        0,
+        0
+      ],
+      "rgb_indices": [
+        2,
+        1,
+        0
+      ],
+      "menu": {
+        "mode": 5,
+        "saturation": 4,
+        "contrast": -4,
+        "sharpness": 1,
+        "key": 2,
+        "hue": 4,
+        "toning": 0
+      },
+      "shot_record": [
+        5,
+        8,
+        8,
+        6,
+        0,
+        5,
+        0,
+        2,
+        1,
+        0
+      ],
+      "settings_written": [
+        [
+          "0x34",
+          "0x3a"
+        ],
+        [
+          "0x3c",
+          "0x3d"
+        ],
+        [
+          "0x44",
+          "0x50"
+        ]
+      ],
+      "shot_record_written": [
+        [
+          "0x1860",
+          "0x1861"
+        ],
+        [
+          "0x1864",
+          "0x187c"
+        ]
+      ]
+    },
+    {
+      "preset": 3,
+      "record": "0x804dbc2c",
+      "bytes": [
+        5,
+        8,
+        0,
+        5,
+        6,
+        8,
+        0,
+        4,
+        0,
+        0,
+        1,
+        1,
+        255,
+        0,
+        0,
+        0
+      ],
+      "rgb_indices": [
+        2,
+        0,
+        1
+      ],
+      "menu": {
+        "mode": 5,
+        "saturation": 4,
+        "contrast": -4,
+        "sharpness": 1,
+        "key": 2,
+        "hue": 4,
+        "toning": 0
+      },
+      "shot_record": [
+        5,
+        8,
+        8,
+        6,
+        0,
+        5,
+        0,
+        2,
+        0,
+        1
+      ],
+      "settings_written": [
+        [
+          "0x34",
+          "0x3a"
+        ],
+        [
+          "0x3c",
+          "0x3d"
+        ],
+        [
+          "0x44",
+          "0x50"
+        ]
+      ],
+      "shot_record_written": [
+        [
+          "0x1860",
+          "0x1861"
+        ],
+        [
+          "0x1864",
+          "0x187c"
+        ]
+      ]
+    }
+  ],
+  "toning_control": {
+    "record_byte_8": 3,
+    "settings_0x3c": 3
+  },
+  "camera_jpeg": {
+    "sha256": "3d0e7da977aab60a6661e72e2c48d791e933373710d534ca8599648fc71ca330",
+    "firmware": "1.01",
+    "cross_process_0x007b": "Favorite 3",
+    "cross_process_params_0x0235": [
+      5,
+      8,
+      8,
+      4,
+      0,
+      6,
+      0,
+      0,
+      1,
+      2
+    ]
+  },
+  "scope": "Synthetic settings and shot record; counter and rand storage stubbed. The JPEG values were read with ExifTool; the photograph is not published. No colour output here."
+}
